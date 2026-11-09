@@ -1,6 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
-<title>Spring Revolution Dashboard — by Stan · v1</title>
-<script>try{const t=JSON.parse(localStorage.getItem('sr-theme'));if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Where Myanmar's Spring Revolution stands: sourced figures, a phase-by-phase timeline, a control map, actors, and workshop tools. By Stan."><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Spring Revolution Dashboard — by Stan · v2</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Myanmar:wght@400;600&display=swap">
 <style>
 :root{
@@ -50,7 +49,6 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600;l
 .masthead .mm-title{font-family:var(--mm);font-size:15px;color:var(--accent);margin-bottom:6px;font-weight:600}
 .masthead h1{font-size:clamp(30px,4.6vw,52px);line-height:1;font-weight:700;font-variation-settings:"opsz" 96}
 .masthead h1 em{font-style:normal;color:var(--accent)}
-.masthead .byline{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:8px}
 .masthead p{max-width:60ch;color:var(--ink-2);margin:12px 0 0}
 .daycount{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
 .daycount .big{font-family:var(--display);font-size:clamp(40px,5vw,64px);font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--accent)}
@@ -222,7 +220,6 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600;l
 .pol .ev{font-size:12px;color:var(--ink-3);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
 .btn{appearance:none;border:1px solid var(--line-2);background:transparent;color:var(--ink);font:500 13px var(--body);padding:8px 14px;border-radius:4px;cursor:pointer}
 .btn:hover{background:var(--surface-2)}
-.theme-btn{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:5px 10px;border-radius:999px;margin-bottom:10px}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 
 /* scenarios */
@@ -287,47 +284,209 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600;l
 .foot ul{margin:0;padding-left:18px;columns:2;column-gap:28px}
 @media (max-width:720px){.foot ul{columns:1}}
 .foot li{margin-bottom:4px;break-inside:avoid}
+
+/* ===== v2 shell ===== */
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:220px minmax(0,1fr);gap:0;max-width:1400px;margin:0 auto}
+.rail{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;padding:28px 16px 20px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.rail .brand{font-family:var(--display);font-weight:700;font-size:17px;line-height:1.1;margin-bottom:4px}
+.rail .brand em{font-style:normal;color:var(--accent)}
+.rail .brand .mmb{display:block;font-family:var(--mm);font-size:11px;color:var(--accent);font-weight:600;margin-top:4px}
+.rail .v{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.rail .nav{display:flex;flex-direction:column;gap:2px}
+.rail .tab{justify-content:flex-start;border-radius:6px;padding:8px 10px;width:100%}
+.rail .tab .k{min-width:16px}
+.rail .util{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:1px solid var(--line)}
+.ubtn{appearance:none;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font:500 12.5px var(--body);padding:7px 10px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:8px;text-align:left}
+.ubtn:hover{color:var(--ink);background:var(--surface-2)}
+.ubtn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ubtn .kbd{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink-3);border:1px solid var(--line-2);border-radius:3px;padding:0 4px}
+.wrap{padding-inline:28px}
+.tabs.mobile{display:none}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:20px 20px 12px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+  .rail .nav{display:none}
+  .rail .util{margin:0 0 0 auto;padding:0;border:0;flex-direction:row;flex-wrap:wrap}
+  .rail .v{margin:0;flex-basis:100%}
+  .rail .brand{flex:1}
+  .ubtn .kbd{display:none}
+  .tabs.mobile{display:flex}
+  .wrap{padding-inline:16px}
+}
+.masthead{padding-top:28px}
+/* pills as buttons */
+button.pill{border:0;cursor:pointer;font-family:var(--mono)}
+button.pill:hover{outline:1px solid var(--accent)}
+/* facilitator layer */
+.fac{display:none;margin-bottom:16px;padding:12px 16px;border:1px dashed var(--accent);border-radius:var(--radius);background:var(--accent-soft);font-size:13.5px;color:var(--ink)}
+.fac b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+.fac .t{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-left:8px}
+body.facil .fac{display:block}
+/* room mode */
+body.room{font-size:18px}
+body.room .rail .nav,body.room .ticker,body.room .foot,body.room .src,body.room .caveat{display:none}
+body.room .shell{grid-template-columns:1fr;max-width:1600px}
+body.room .rail{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--line);flex-direction:row;align-items:center;z-index:9}
+body.room .rail .brand,body.room .rail .v{display:none}
+body.room .rail .util{margin:0;padding:0;border:0;flex-direction:row;flex-wrap:wrap}
+body.room .tabs.mobile{display:flex;position:sticky}
+body.room .tile .value{font-size:48px}
+body.room .card h3{font-size:18px}
+body.room .wrap{padding-bottom:90px}
+body.room .roomnav{display:flex}
+.roomnav{display:none;gap:8px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:8px}
+/* source drawer */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);border-left:1px solid var(--line-2);z-index:40;transform:translateX(100%);transition:transform .25s;overflow-y:auto;padding:22px 22px calc(22px + env(safe-area-inset-bottom,0px));padding-top:calc(22px + env(safe-area-inset-top,0px))}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:39;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer .close{position:absolute;top:14px;right:14px}
+.drawer h2{font-size:20px;margin:6px 0 4px}
+.drawer .pub{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.drawer .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px;margin:12px 0}
+.drawer .meta b{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:500;padding-top:2px}
+.conf{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.conf.v{background:var(--accent-soft);color:var(--accent)} .conf.r{background:var(--surface-2);color:var(--ink-2)} .conf.e{background:var(--red-soft);color:var(--red)}
+.drawer .all{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.drawer .all h3{font-size:13px;margin-bottom:8px}
+.drawer .srow{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;cursor:pointer}
+.drawer .srow:hover{background:var(--surface-2)}
+.drawer .srow .k{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.drawer .srow span{color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+/* legitimacy ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.ledger{grid-template-columns:1fr}}
+.ledger ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ledger li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:13px;color:var(--ink-2)}
+.ledger li b{font-family:var(--mono);font-weight:500;color:var(--ink);white-space:nowrap;font-size:12px}
+.ledger .col h4{font-family:var(--display);font-size:14px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--lc)}
+
+/* ===== v2.1 timeline ===== */
+.scrub{width:100%;height:auto;display:block}
+.scrub .ph{cursor:pointer}
+.scrub .ph rect{fill:var(--surface-2)}
+.scrub .ph:hover rect{fill:var(--accent-soft)}
+.scrub .ph.on rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.scrub .ph text{font-family:var(--body);font-size:11px;fill:var(--ink);pointer-events:none}
+.scrub .ph text.n{font-family:var(--mono);font-size:10px;fill:var(--ink-3)}
+.scrub .dot{cursor:pointer}
+.scrub .dot:hover{stroke:var(--ink);stroke-width:2}
+.scrub .yr{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.tl-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 4px;font-size:12.5px;color:var(--ink-2)}
+.tl-meta .grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tl-meta .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-right:2px}
+.river{margin-top:16px;display:grid;gap:22px}
+.phase{display:grid;grid-template-columns:200px 1fr;gap:18px}
+@media (max-width:820px){.phase{grid-template-columns:1fr}}
+.phase .ph-head{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);align-self:start}
+.phase .ph-head .eyebrow{margin-bottom:4px}
+.phase .ph-head h3{font-size:18px;line-height:1.2}
+.phase .ph-head .range{font-family:var(--mono);font-size:11px;color:var(--accent);margin:6px 0}
+.phase .ph-head p{font-size:12.5px;color:var(--ink-2);margin:0}
+.phase .ph-head .cnt{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:8px}
+.evs{display:grid;gap:10px;border-left:2px solid var(--line-2);padding-left:18px}
+.evc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 12px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.evc::before{content:"";position:absolute;left:-25px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
+.evc .hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.evc .d{font-family:var(--mono);font-size:11.5px;color:var(--accent)}
+.evc .day{font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+.evc h4{font-family:var(--display);font-size:16px;margin:0;font-weight:600}
+.evc .cat{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.evc p{margin:4px 0 0;font-size:13.5px;color:var(--ink-2);grid-column:1/-1}
+.evc .why{grid-column:1/-1;font-size:12.5px;color:var(--ink-3);border-left:2px solid var(--accent);padding-left:10px;margin-top:4px}
+.evc .acts{grid-column:1/-1;display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.evc .acts span{font-family:var(--mono);font-size:10px;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+.star{appearance:none;border:1px solid var(--line-2);background:transparent;color:var(--ink-3);font:12px var(--mono);padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;align-self:start}
+.star:hover{color:var(--ink);border-color:var(--ink-3)}
+.star[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.evc.hid{display:none}
+.evc.flash{outline:2px solid var(--accent)}
+.mytp{margin-top:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
+.mytp b{font-family:var(--display);font-size:15px}
+.mytp .list{color:var(--ink-2);flex:1}
+/* ===== v2.1 ground ===== */
+.layers{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.carto .nb rect{fill:transparent;stroke:var(--line-2);stroke-dasharray:4 4;rx:6}
+.carto .nb text{font-family:var(--body);font-size:11px;fill:var(--ink-2);text-anchor:middle;pointer-events:none}
+.carto .nb text.s{font-family:var(--mono);font-size:9.5px;fill:var(--ink-3)}
+.carto .nb{cursor:pointer}
+.carto .nb:hover rect{stroke:var(--ink)}
+.carto .pip{fill:var(--ink);stroke:var(--surface);stroke-width:1.5;pointer-events:none}
+.carto .pip.r{fill:var(--s-res)} .carto .pip.j{fill:var(--s-junta)}
+.carto .t text.v{font-family:var(--mono);font-size:13px;font-weight:500}
+.region .facts{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13px;margin:10px 0}
+.region .facts b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:500;padding-top:2px}
+.region .moves{margin:10px 0;display:grid;gap:6px}
+.region .moves div{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:12.5px;color:var(--ink-2)}
+.region .moves i{width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--c)}
+.region .achips{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.region .achips button{appearance:none;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font:11px var(--mono);padding:2px 8px;border-radius:999px;cursor:pointer}
+.region .achips button:hover{color:var(--accent);border-color:var(--accent)}
+.region .q{border-left:2px solid var(--accent);padding-left:10px;margin-top:12px;color:var(--ink);font-size:13.5px}
 </style>
 
 <canvas id="petals" aria-hidden="true"></canvas>
+<div class="shell">
+<aside class="rail">
+  <div class="brand">Spring Revolution <em>Dashboard</em><span class="mmb">နွေဦးတော်လှန်ရေး</span></div>
+  <div class="v">by Stan · v2.2 · 9 Nov 2026</div>
+  <nav class="nav" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" aria-selected="true" data-tab="pulse"><span class="k">1</span>Pulse</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="timeline"><span class="k">2</span>Timeline</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="ground"><span class="k">3</span>Ground</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="people"><span class="k">4</span>People</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="actors"><span class="k">5</span>Actors</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="means"><span class="k">6</span>Means</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="tensions"><span class="k">7</span>Tensions</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="scenarios"><span class="k">8</span>Scenarios</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="recalibrate"><span class="k">9</span>Recalibrate</button>
+  </nav>
+  <div class="util">
+    <button class="ubtn" id="u-sources"><span>Sources</span><span class="kbd">25</span></button>
+    <button class="ubtn" id="u-fac" aria-pressed="false"><span>Facilitator notes</span><span class="kbd">F</span></button>
+    <button class="ubtn" id="u-room" aria-pressed="false"><span>Room mode</span><span class="kbd">R</span></button>
+    <button class="ubtn" id="u-theme"><span>Theme: system</span></button>
+    <div class="roomnav">← → to move · Esc to exit</div>
+  </div>
+</aside>
 <div class="wrap">
   <header class="masthead">
     <div>
-      <div class="mm-title">နွေဦးတော်လှန်ရေး · ပြန်လည်ချိန်ညှိခြင်း</div>
       <div class="eyebrow">Recalibrating the Spring Revolution</div>
-      <h1>Spring Revolution <em>Dashboard</em></h1>
-      <div class="byline">by Stan · v1 · 29 Sep 2026</div>
-      <p>Where the revolution stands, in public figures cited to source, and the instruments the room will use to argue about what should change. No individual is named.</p>
+      <h1>Where the revolution <em>stands</em></h1>
+      <p>Public figures cited to source, and the instruments the room will use to argue about what should change. Twenty-five sources, one drawer away. No individual is named.</p>
     </div>
     <div class="daycount">
-      <button class="btn theme-btn" id="theme-btn" aria-label="Switch colour theme">◐ Auto</button>
       <div class="lab">Day of the revolution</div>
       <div class="big num" id="daynum">—</div>
-      <div class="asof">Figures as of <b>23 Sep 2026</b></div>
+      <div class="asof">Figures as of <b>6 Nov 2026</b></div>
     </div>
   </header>
   <div class="ticker" id="ticker"><span class="dot"></span><q id="tq"></q><span class="who" id="tw"></span></div>
 
-  <nav class="tabs" role="tablist" aria-label="Sections" id="tabs">
-    <button class="tab" role="tab" aria-selected="true" data-tab="pulse"><span class="k">01</span>Pulse</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="timeline"><span class="k">02</span>Timeline</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="ground"><span class="k">03</span>Ground</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="actors"><span class="k">04</span>Actors</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="means"><span class="k">05</span>Means</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="tensions"><span class="k">06</span>Tensions</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="scenarios"><span class="k">07</span>Scenarios</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="recalibrate"><span class="k">08</span>Recalibrate</button>
+  <nav class="tabs mobile" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" aria-selected="true" data-tab="pulse"><span class="k">1</span>Pulse</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="timeline"><span class="k">2</span>Timeline</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="ground"><span class="k">3</span>Ground</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="people"><span class="k">4</span>People</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="actors"><span class="k">5</span>Actors</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="means"><span class="k">6</span>Means</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="tensions"><span class="k">7</span>Tensions</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="scenarios"><span class="k">8</span>Scenarios</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="recalibrate"><span class="k">9</span>Recalibrate</button>
   </nav>
 
   <!-- 01 PULSE -->
   <section class="panel" id="p-pulse" role="tabpanel">
+    <div class="fac" data-fac="pulse"></div>
     <div class="grid g6">
-      <div class="card tile c-crit"><div class="label">Killed since the coup <span class="pill crit">AAPP</span></div><div class="value num">8,420</div><div class="note">Verified. AAPP says the true number is far higher; ACLED counts 89–96k dead on all sides.</div></div>
-      <div class="card tile c-crit"><div class="label">Still detained <span class="pill crit">AAPP</span></div><div class="value num">22,697</div><div class="note">Of 31,965 arrested. 4,278 are women; 2,237 have died in custody.</div></div>
-      <div class="card tile c-hum"><div class="label">Displaced inside Myanmar <span class="pill">UNHCR</span></div><div class="value num">4.03<small>M</small></div><div class="note">August 2026. OCHA's mid-year planning figure was 3.8M.</div></div>
-      <div class="card tile c-hum"><div class="label">Refugees abroad <span class="pill">UNHCR</span></div><div class="value num">1.63<small>M</small></div><div class="note">74% in Bangladesh. 16.2M people in need at home.</div></div>
-      <div class="card tile c-res"><div class="label">Territory held by resistance <span class="pill acc">ISP</span></div><div class="value num">37.8<small>%</small></div><div class="note">Borderland-heavy. 101 towns lost by the military; 22 since recovered.</div></div>
-      <div class="card tile c-junta"><div class="label">Parliament, military-aligned <span class="pill">ICG</span></div><div class="value num">86<small>%</small></div><div class="note">USDP 339 of 420 contested seats plus the 25% appointed bloc.</div></div>
+      <div class="card tile c-crit"><div class="label">Killed since the coup <button class="pill crit" data-src="aapp">AAPP</button></div><div class="value num">8,658</div><div class="note">Verified. AAPP says the true number is far higher; ACLED counts 89–96k dead on all sides.</div></div>
+      <div class="card tile c-crit"><div class="label">Still detained <button class="pill crit" data-src="aapp">AAPP</button></div><div class="value num">22,866</div><div class="note">Of 32,278 arrested: 15,119 confirmed, 7,747 pending verification. 2,237 died in custody by end-2025.</div></div>
+      <div class="card tile c-hum"><div class="label">Displaced inside Myanmar <button class="pill" data-src="unhcr">UNHCR</button></div><div class="value num">4.05<small>M</small></div><div class="note">26 Oct 2026. Up from 3.8M in OCHA's mid-year planning figure.</div></div>
+      <div class="card tile c-hum"><div class="label">Refugees abroad <button class="pill" data-src="unhcr">UNHCR</button></div><div class="value num">1.64<small>M</small></div><div class="note">74% in Bangladesh. 16.2M people in need at home.</div></div>
+      <div class="card tile c-res"><div class="label">Territory held by resistance <button class="pill acc" data-src="isp">ISP</button></div><div class="value num">37.8<small>%</small></div><div class="note">Borderland-heavy. Of 101 towns lost, the military has retaken 22, about 9% of the lost area.</div></div>
+      <div class="card tile c-junta"><div class="label">Parliament, military-aligned <button class="pill" data-src="icg">ICG</button></div><div class="value num">86<small>%</small></div><div class="note">USDP 339 of 420 contested seats plus the 25% appointed bloc.</div></div>
     </div>
 
     <div class="card daily mt">
@@ -339,8 +498,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600;l
       <div class="card">
         <h3>Verified killings, cumulative</h3>
         <p class="sub">AAPP count of people killed by the military and allied groups. Hover for values.</p>
-        <svg class="chart" id="killed-chart" viewBox="0 0 720 260" role="img" aria-label="Cumulative verified killings rising from zero in February 2021 to 8,420 in September 2026"></svg>
-        <div class="src">AAPP daily briefings. 31 Dec 2024 (6,087) and 23 Sep 2026 (8,420) confirmed; earlier anniversary points approximate. 2025 alone: 1,514 verified, 3,220 reported (OHCHR).</div>
+        <svg class="chart" id="killed-chart" viewBox="0 0 720 260" role="img" aria-label="Cumulative verified killings rising from zero in February 2021 to 8,658 in November 2026"></svg>
+        <div class="src">AAPP daily briefings. 31 Dec 2024 (6,087), 23 Sep 2026 (8,420) and 6 Nov 2026 (8,658) confirmed; October 2026 alone: 103 verified, ~90 more being identified; earlier anniversary points approximate. 2025 alone: 1,514 verified, 3,220 reported (OHCHR).</div>
       </div>
       <div class="card">
         <h3>The deadliest year for children</h3>
@@ -394,41 +553,53 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600;l
 
   <!-- 02 TIMELINE -->
   <section class="panel" id="p-timeline" role="tabpanel" hidden>
-    <div class="sec-head"><h2>Six phases, twenty-two turning points</h2><p>The band under the line names the phase as analysts describe it. Click any point; the card explains why it mattered for strategy, which is the question for the wall exercise.</p></div>
-    <div class="filters" id="tl-filters"></div>
+    <div class="fac" data-fac="timeline"></div>
+    <div class="sec-head"><h2>Six phases, twenty-eight turning points</h2><p>The scrubber shows the shape of the war; the river below tells it phase by phase. Click a phase to focus, filter by category or actor, and star up to three moments you consider the real turning points.</p></div>
     <div class="card">
-      <div class="tl-wrap"><svg class="tl" id="tl" viewBox="0 0 1100 230" role="img" aria-label="Timeline of key events from the February 2021 coup to September 2026 with phase bands"></svg></div>
-      <div class="ev-card" id="ev-card"></div>
+      <svg class="scrub" id="scrub" viewBox="0 0 1100 150" role="img" aria-label="Phase scrubber from the February 2021 coup to November 2026"></svg>
     </div>
-    <div class="ev-list" id="ev-list"></div>
+    <div class="tl-meta">
+      <div class="grp" id="tl-filters"><span class="lab">Category</span></div>
+      <div class="grp" id="tl-actors"><span class="lab">Actor</span></div>
+      <span id="tl-count" style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-3)"></span>
+    </div>
+    <div class="river" id="river"></div>
+    <div class="card mytp"><b>My turning points</b><span class="list" id="mytp">None starred yet. Star up to three events above.</span><button class="btn" id="mytp-copy">Copy</button><button class="btn" id="mytp-clear">Clear</button></div>
   </section>
 
   <!-- 03 GROUND -->
   <section class="panel" id="p-ground" role="tabpanel" hidden>
-    <div class="sec-head"><h2>Who holds the ground</h2><p>A tile cartogram of the fourteen states and regions plus the capital, shaded by a qualitative reading of effective control in 2026. Tap a tile. It is a synthesis, not a survey map.</p></div>
+    <div class="fac" data-fac="ground"></div>
+    <div class="sec-head"><h2>Who holds the ground</h2><p>A tile cartogram of the fourteen states and regions plus the capital, ringed by the four neighbours that shape the war. Switch layers, tap a tile, and jump from a region to the actors in it.</p></div>
+    <div class="layers" id="layers">
+      <button class="chip" data-layer="control" aria-pressed="true">Control, 2026</button>
+      <button class="chip" data-layer="moves" aria-pressed="false">2026 moves, to Nov</button>
+      <button class="chip" data-layer="mines" aria-pressed="false">Landmine casualties, Q1 2026</button>
+      <button class="chip" data-layer="idp" aria-pressed="false">Displacement pressure</button>
+    </div>
     <div class="carto-wrap">
       <div class="card">
-        <svg class="carto" id="carto" viewBox="0 0 560 560" role="img" aria-label="Tile map of Myanmar states and regions coloured by control"></svg>
-        <div class="carto-key"><span><i style="background:var(--s-res)"></i>Largely resistance / EAO</span><span><i style="background:var(--s-hum)"></i>Contested, resistance rural</span><span><i style="background:var(--s-junta);opacity:.7"></i>Regime core</span><span><i style="background:var(--ink-3)"></i>Ceasefire / third-party</span></div>
-        <div class="src">Synthesised from ISP-Myanmar SoM 2026 and ST-04, ICG B188, Jamestown, BNI reporting. Township-level control shifts weekly.</div>
+        <svg class="carto" id="carto" viewBox="0 0 700 600" role="img" aria-label="Tile map of Myanmar states and regions with neighbouring countries"></svg>
+        <div class="carto-key" id="carto-key"></div>
+        <div class="src" id="carto-src"></div>
       </div>
       <div class="card region" id="region"></div>
     </div>
     <div class="grid g3 mt">
       <div class="card">
         <h3>Towns changing hands</h3>
-        <p class="sub">Of 101 towns the military lost since the coup, it has taken back 22. The pace is rising.</p>
+        <p class="sub">Of 101 towns the military lost since the coup, it has taken back 22, recovering 8.86% of the lost area. The pace is rising.</p>
         <svg class="chart" id="towns-chart" viewBox="0 0 320 120" role="img" aria-label="Towns retaken by the military: 4 in 2024, 10 in 2025, 8 in the first half of 2026"></svg>
-        <div class="src">ISP-Myanmar ST-04, Jul 2026. Khampat, the India trade hub, fell on 20 Jun 2026.</div>
+        <div class="src">ISP-Myanmar ST-04 and Map Brief, Aug 2026. 19 by offensive; Lashio, Mogok and Mongmit through Chinese mediation. Khampat, the India trade hub, fell on 20 Jun 2026.</div>
       </div>
       <div class="card">
         <h3>Spillover: where Myanmar's refugees are</h3>
-        <p class="sub">1.63 million refugees and asylum seekers, 31 Aug 2026.</p>
+        <p class="sub">1.64 million refugees and asylum seekers, 30 Sep 2026.</p>
         <div class="hbars">
-          <div class="hb"><span class="l">Bangladesh</span><span class="b"><i style="width:100%"></i></span><span class="v">1,204,500</span></div>
-          <div class="hb"><span class="l">Malaysia</span><span class="b"><i style="width:17%"></i></span><span class="v">202,500</span></div>
+          <div class="hb"><span class="l">Bangladesh</span><span class="b"><i style="width:100%"></i></span><span class="v">1,206,500</span></div>
+          <div class="hb"><span class="l">Malaysia</span><span class="b"><i style="width:17%"></i></span><span class="v">205,700</span></div>
           <div class="hb"><span class="l">Thailand</span><span class="b"><i style="width:11%"></i></span><span class="v">136,500</span></div>
-          <div class="hb"><span class="l">India</span><span class="b"><i style="width:7%"></i></span><span class="v">87,500</span></div>
+          <div class="hb"><span class="l">India</span><span class="b"><i style="width:7%"></i></span><span class="v">87,600</span></div>
         </div>
         <div class="src">UNHCR Myanmar situation portal. 150,000 Rohingya fled to Bangladesh in the 18 months to end-2025; 600+ died at sea in 2025 (OHCHR).</div>
       </div>
@@ -447,8 +618,78 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600;l
     </div>
   </section>
 
-  <!-- 04 ACTORS -->
+
+  <!-- 04 PEOPLE -->
+  <section class="panel" id="p-people" role="tabpanel" hidden>
+    <div class="fac" data-fac="people"></div>
+    <div class="sec-head"><h2>What the war does to a life</h2><p>Hunger, schooling, mines, clinics and the camps across the border. The figures the political conversation tends to leave out, and the ones donors ask about first.</p></div>
+    <div class="grid g3">
+      <div class="card tile c-hum"><div class="label">Facing acute hunger <button class="pill" data-src="wfp">WFP</button></div><div class="value num">12<small>M+</small></div><div class="note">1 million at emergency level. WFP can reach about 11% of those in need; 400,000+ children and mothers acutely malnourished.</div></div>
+      <div class="card tile c-hum"><div class="label">Children in need <button class="pill" data-src="unicef">UNICEF</button></div><div class="value num">4.9<small>M</small></div><div class="note">3.4M need education support. UNICEF's 2026 appeal is 36% funded ($95M of $267M).</div></div>
+      <div class="card tile c-crit"><div class="label">Landmine & ERW casualties, H1 2026 <button class="pill crit" data-src="unicef-mine">UNICEF</button></div><div class="value num">487</div><div class="note">From 327 incidents; 113 were children. Up from 357 casualties in the same period of 2025.</div></div>
+    </div>
+    <div class="grid g3 mt">
+      <div class="card">
+        <h3>Where the mines are</h3>
+        <p class="sub">Casualties by state, Q1 2026. Central Myanmar, not the borderlands, now leads.</p>
+        <div class="hbars">
+          <div class="hb"><span class="l">Shan</span><span class="b"><i style="width:100%;--c:var(--s-crit)"></i></span><span class="v">49</span></div>
+          <div class="hb"><span class="l">Mandalay</span><span class="b"><i style="width:94%;--c:var(--s-crit)"></i></span><span class="v">46</span></div>
+          <div class="hb"><span class="l">Magway</span><span class="b"><i style="width:84%;--c:var(--s-crit)"></i></span><span class="v">41</span></div>
+          <div class="hb"><span class="l">All others</span><span class="b"><i style="width:100%;--c:var(--s-crit);opacity:.45"></i></span><span class="v">117</span></div>
+        </div>
+        <div class="kv"><b>253</b><span>casualties in Q1 2026, 74 of them children (29%)</span></div>
+        <div class="src">UNICEF Landmine/ERW Incidents Information, Jan–Mar 2026</div>
+      </div>
+      <div class="card">
+        <h3>Health care under fire</h3>
+        <p class="sub">The clinic is a target; malaria and dengue are back.</p>
+        <div class="kv">
+          <b>99</b><span>attacks on health care reported Jan–Jul 2026 (Insecurity Insight); 45 verified by WHO</span>
+          <b>70+</b><span>health-facility incidents verified in 2025 (WHO via OHCHR)</span>
+          <b>824,312</b><span>people reached by health partners in 2026, across all 330 townships</span>
+          <b>200,000+</b><span>newly displaced by conflict in Magway; floods hit 100,000 in Rakhine</span>
+        </div>
+        <div class="src">Myanmar Health Cluster Bulletin, Jul 2026 · Insecurity Insight</div>
+      </div>
+      <div class="card">
+        <h3>The camps in Thailand</h3>
+        <p class="sub">Nine border camps, one year after the aid cuts.</p>
+        <div class="kv">
+          <b>107,000+</b><span>refugees in the nine camps, up 35% since the coup; 91,000 verified</span>
+          <b>77 baht</b><span>monthly allowance per adult (about $2.30) after food aid ended on 31 Jul 2025</span>
+          <b>½</b><span>of camp health staff cut when IRC's primary care closed</span>
+          <b>136,500</b><span>registered refugees in Thailand overall (UNHCR, Aug 2026)</span>
+        </div>
+        <div class="src">Human Rights Watch, Aug 2025 · UNHCR</div>
+      </div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="card">
+        <h3>The scam economy, still running</h3>
+        <p class="sub">Crackdowns in 2025 and 2026 moved people out; the compounds stayed.</p>
+        <div class="kv">
+          <b>5,300+</b><span>people still held in scam centres in June 2026, in four DKBA-controlled compounds near the Thai border (CSNHTV)</span>
+          <b>1,600</b><span>of them Chinese nationals; others from the Philippines, Taiwan, Malaysia, Brazil, Russia and East Africa</span>
+          <b>US</b><span>designated Myanmar a major illicit-drug exporter and scam-centre host in 2026</span>
+        </div>
+        <div class="src">Al Jazeera, 23 Jun 2026 · Irrawaddy on Shwe Kokko's comeback</div>
+      </div>
+      <div class="card">
+        <h3>For the room</h3>
+        <p class="sub">Three questions this tab puts to the political track.</p>
+        <div class="kv" style="grid-template-columns:auto 1fr">
+          <b>1</b><span>If WFP reaches 11% of the hungry, who reaches the other 89%, and what do they owe them politically?</span>
+          <b>2</b><span>Landmine casualties now peak in Shan, Mandalay and Magway. Which side's mines, and who will clear them under which authority?</span>
+          <b>3</b><span>A camp population that grew 35% and lost its food aid is a Thai domestic issue. What does the movement offer Bangkok?</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ACTORS -->
   <section class="panel" id="p-actors" role="tabpanel" hidden>
+    <div class="fac" data-fac="actors"></div>
     <div class="sec-head"><h2>The constellation</h2><p>Solid lines are alliance or coordination, dashed blue are China-brokered ceasefires, dotted red is active war. Click a node to see its 2026 position and the question it faces.</p></div>
     <div class="actor-wrap">
       <div class="card"><svg class="actors" id="actors" viewBox="0 0 640 540"></svg>
@@ -456,10 +697,34 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600;l
       </div>
       <div class="card actor-detail" id="actor-detail"></div>
     </div>
+    <div class="card mt">
+      <h3>Legitimacy ledger, 2026</h3>
+      <p class="sub">What the new administration has been granted, and what is still withheld.</p>
+      <div class="ledger">
+        <div class="col" style="--lc:var(--s-junta)"><h4>Granted or conceded</h4><ul>
+          <li><b>Apr 2026</b><span>Presidency and cabinet in place; parliament sitting with an 86% military-aligned majority</span></li>
+          <li><b>Mar–Apr 2026</b><span>Amnesties of 7,300+ political prisoners around the parliament's opening and the New Year, criticised as small against 22,700 still held</span></li>
+          <li><b>Aug 2026</b><span>First official visit to Thailand since the coup; Bangkok agrees economic cooperation and "calibrated re-engagement"</span></li>
+          <li><b>2025–26</b><span>Chinese aircraft, drones and ceasefire brokerage; Beijing treats the administration as the state</span></li>
+          <li><b>Oct 2026</b><span>State welcome in Malaysia (8 Oct); Anwar pledges work toward Myanmar's "full reintegration into ASEAN"</span></li>
+          <li><b>Sep–Nov 2026</b><span>US talks in Naypyitaw and Tokyo, a sanctions delisting (9 Oct), and a strategy calling engagement unavoidable</span></li>
+        </ul></div>
+        <div class="col" style="--lc:var(--s-res)"><h4>Withheld</h4><ul>
+          <li><b>UN</b><span>The UN's diplomatic list does not recognise the president; the NUG-aligned ambassador keeps the seat and chairs the Asia-Pacific caucus</span></li>
+          <li><b>ASEAN</b><span>Excluded from the May Cebu summit at leader level; Manila, Jakarta and Kuala Lumpur were hesitant on the election. The 10–12 Nov Manila summit is the next decision</span></li>
+          <li><b>IPU · FATF</b><span>The Inter-Parliamentary Union rejected junta-appointed legislators and reaffirmed the CRPH (9 Oct); FATF kept Myanmar on its blacklist (31 Oct)</span></li>
+          <li><b>West</b><span>US, EU and UK sanctions stand; no Western recognition of the election</span></li>
+          <li><b>Ground</b><span>37.8% of territory outside its control; 14 of 17 Rakhine townships held by the AA</span></li>
+          <li><b>Citizens</b><span>Turnout 54% where voting was possible; whole regions could not vote</span></li>
+        </ul></div>
+      </div>
+      <div class="src">Mizzima, Apr 2026 · GMA News, May 2026 · Al Jazeera, Aug & Oct 2026 · RFA, Nov 2026 · BCRN, Oct 2026 · The Diplomat, Mar 2026 · ICG B188</div>
+    </div>
   </section>
 
   <!-- 05 MEANS -->
   <section class="panel" id="p-means" role="tabpanel" hidden>
+    <div class="fac" data-fac="means"></div>
     <div class="sec-head"><h2>Means: money, bodies, aircraft</h2><p>Wars of attrition are decided by what each side can replace. These are the replacement rates, as far as public sources allow.</p></div>
     <div class="grid g3">
       <div class="card">
@@ -500,6 +765,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600;l
 
   <!-- 06 TENSIONS -->
   <section class="panel" id="p-tensions" role="tabpanel" hidden>
+    <div class="fac" data-fac="tensions"></div>
     <div class="sec-head"><h2>Polarities to manage, not arguments to win</h2><p>Slide to where you stand today. Each row carries the evidence for both poles from this dashboard. Positions save only in this browser; for a room-wide spectrum, read them out and mark the floor.</p></div>
     <div class="pol" id="pol"></div>
     <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" id="pol-reset">Reset to centre</button><button class="btn" id="pol-copy">Copy my positions</button><span id="pol-msg" style="font-size:12.5px;color:var(--ink-3);align-self:center"></span></div>
@@ -507,6 +773,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600;l
 
   <!-- 07 SCENARIOS -->
   <section class="panel" id="p-scenarios" role="tabpanel" hidden>
+    <div class="fac" data-fac="scenarios"></div>
     <div class="sec-head"><h2>Which future is the evidence pointing to?</h2><p>ISP-Myanmar's three 2026 scenarios, scored live by the signposts the room ticks. Below, the same material arranged as three horizons for the backcasting session.</p></div>
     <div class="scen" id="scen"></div>
     <div class="signs"><div class="list" id="signs"></div></div>
@@ -519,6 +786,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600;l
 
   <!-- 08 RECALIBRATE -->
   <section class="panel" id="p-recalibrate" role="tabpanel" hidden>
+    <div class="fac" data-fac="recalibrate"></div>
     <div class="sec-head"><h2>Recalibrate</h2><p>First, guess before you look: six numbers, one slider each. Then the assumption cards. The gap between guess and record is the workshop's real subject.</p></div>
     <div class="card calscore"><div class="n num" id="calscore">—</div><p id="caltext">Calibration score appears after your first reveal. 100 means every guess was within 10% of the record.</p><button class="btn" id="cal-reset" hidden>Reset guesses</button></div>
     <div class="cal" id="cal"></div>
@@ -528,13 +796,17 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600;l
     <div class="own-list" id="own-list"></div>
   </section>
 
+  <div class="card" style="margin-top:28px"><h3>What changed in version 2</h3><p class="sub" style="margin:0"><b style="color:var(--ink)">November update (6 Nov 2026):</b> AAPP, UNHCR and ISP figures refreshed; six new timeline events (Malaysia visit, Ngapyi Island, Thai warning, US strategy, April 2027 by-elections, and the strikes on hospitals and schools); 2026 moves extended to November on the map; legitimacy ledger, actors, calibration and assumption cards updated; three new sources. Also carries over the v1 additions: PNLO/PNLA, NMSP-AD and SRA in the constellation, and a Reset guesses button. Earlier: Timeline rebuilt as a phase scrubber plus a phase-by-phase river with actor filters and personal turning-point stars; Ground gains four layers (control, 2026 moves, landmines, displacement), the four neighbours, and region-to-actor links. A People section (hunger, children, landmines, health, the Thai camps, scam compounds) and a legitimacy ledger; every source tag opens a drawer with what the source provides and how firm it is (22 sources, up from 16); a facilitator layer with timed exercise notes per section; a room mode for projection with arrow-key navigation; a theme switch; and number keys 1–9 to jump between sections.</p></div>
   <footer class="foot">
     <h3>Sources</h3>
     <ul>
-      <li><a href="https://aappb.org/daily-23-9-2026/">AAPP Daily Briefing, 23 Sep 2026</a> — killed, arrested, detained</li>
+      <li><a href="https://aappb.org/daily-6-11-26/">AAPP Daily Briefing, 6 Nov 2026</a> and <a href="https://aappb.org/%E2%81%A8october-2026-monthly-chronology/">October 2026 chronology</a> — killed, arrested, detained</li>
+      <li><a href="https://www.rfa.org/english/myanmar/2026/11/04/myanmar-washington-strategy-strategy-rare-earth-burma/">RFA, 4 Nov 2026</a> — US strategy and talks; <a href="https://www.aljazeera.com/news/2026/10/10/us-lifts-sanctions-on-daughter-of-military-linked-myanmar-tycoon">Al Jazeera, 10 Oct 2026</a> — sanctions delisting</li>
+      <li><a href="https://english.dvb.no/myanmar-to-hold-by-elections-in-april-including-in-areas-where-fighting-persists/">DVB, 6 Nov 2026</a> — April 2027 by-elections; <a href="https://ispmyanmar.com/2026mp022/">ISP-Myanmar map brief, Aug 2026</a> — towns and territory retaken</li>
+      <li><a href="https://www.aljazeera.com/opinions/2026/10/16/malaysias-welcome-for-min-aung-hlaing-undermines-its-stand-on-justice">Al Jazeera, 16 Oct 2026</a> — Malaysia visit; <a href="https://burmacoupresistancenotes.substack.com/p/burma-coup-resistance-notes-november-0e5">Burma Coup Resistance Notes, Oct–Nov 2026</a> — operations, strikes, Thai border</li>
       <li><a href="https://bangkok.ohchr.org/sites/default/files/documents/2026-02/ohchr_myanmar_annual_update_2025.pdf">OHCHR Annual Update on Myanmar 2025, Feb 2026</a> — children, airstrikes, custody deaths, journalists</li>
       <li><a href="https://www.unocha.org/publications/report/myanmar/myanmar-humanitarian-update-no-52-13-july-2026">OCHA Humanitarian Update No. 52, 13 Jul 2026</a> — need, targets, funding</li>
-      <li><a href="https://data.unhcr.org/en/situations/myanmar">UNHCR Myanmar situation portal, Aug 2026</a> — IDPs, refugees by country</li>
+      <li><a href="https://data.unhcr.org/en/situations/myanmar">UNHCR Myanmar situation portal, Sep–Oct 2026</a> — IDPs, refugees by country</li>
       <li><a href="https://acleddata.com/report/state-repression-increases-under-myanmar-militarys-new-leadership">ACLED, 27 Jul 2026</a> — mass killings, online detentions, arson</li>
       <li><a href="https://ispmyanmar.com/som2026/">ISP-Myanmar, State of Myanmar 2025–26</a> and <a href="https://ispmyanmar.com/2026st-04/">ST-04, Jul 2026</a> — territory, towns, economy, scenarios</li>
       <li><a href="https://www.crisisgroup.org/brf/asia-pacific/myanmar-china/b188-myanmars-new-administration-military-consolidation-not-transition">International Crisis Group B188, 3 Jun 2026</a> — election, cabinet, China</li>
@@ -545,12 +817,20 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600;l
       <li><a href="https://asiatimes.com/2026/05/myanmars-resource-curse-fueling-its-forever-war/">Asia Times, May 2026</a> — gas revenue and the resource economy</li>
       <li><a href="https://www.irrawaddy.com/news/burma/myanmars-democratic-alliance-pushes-to-unify-scattered-resistance.html">The Irrawaddy, 28 Jul 2026</a> — SCEF, Arakan Army reach</li>
       <li><a href="https://burmacoupresistancenotes.substack.com/p/burma-coup-resistance-notes-september-860">Burma Coup Resistance Notes, 19 Sep 2026</a> — September operations, conscription report</li>
+      <li><a href="https://www.wfp.org/news/wfp-warns-myanmar-faces-rising-displacement-and-unacceptable-hunger-levels-2026">WFP, Dec 2025</a> — acute hunger, malnutrition, reach</li>
+      <li><a href="https://myanmar.un.org/en/322720-unicef-myanmar-humanitarian-situation-report-no-1-mid-year-january-june-2026">UNICEF Situation Report, Jan–Jun 2026</a> and <a href="https://www.unicef.org/myanmar/reports/myanmar-landmine-and-explosive-ordnance-incidents-information-january-march-2026">Landmine/ERW factsheet Q1 2026</a></li>
+      <li><a href="https://myanmar.un.org/en/320554-myanmar-health-cluster-bulletin-july-2026">Myanmar Health Cluster Bulletin, Jul 2026</a> — attacks on health care, reach</li>
+      <li><a href="https://www.hrw.org/news/2025/08/11/thailand-aid-cuts-put-myanmar-refugees-at-grave-risk">Human Rights Watch, Aug 2025</a> — Thai border camps</li>
+      <li><a href="https://www.aljazeera.com/news/2026/6/23/more-than-5300-people-still-held-in-myanmar-scam-centres-rights-group">Al Jazeera, 23 Jun 2026</a> — scam centres; <a href="https://www.aljazeera.com/news/2026/8/6/myanmar-leader-visits-thailand-in-bid-to-bolster-international-legitimacy">6 Aug 2026</a> — Thailand visit</li>
+      <li><a href="https://www.gmanetwork.com/news/topstories/nation/986683/leaders-myanmar-president-asean-summit-cebu/story/">GMA News, May 2026</a> — ASEAN summit exclusion; <a href="https://eng.mizzima.com/2026/04/16/33192">Mizzima, Apr 2026</a> — UN diplomatic list; <a href="https://thediplomat.com/2026/03/myanmar-junta-grants-amnesties-to-more-than-7300-political-prisoners/">The Diplomat, Mar 2026</a> — amnesties</li>
       <li><a href="https://en.wikipedia.org/wiki/Airstrikes_in_the_Myanmar_civil_war_(2021%E2%80%93present)">Airstrikes in the Myanmar civil war, Wikipedia (BMC and RFA tallies)</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Myanmar_civil_war_(2021%E2%80%93present)">Myanmar civil war (2021–present), Wikipedia</a> — milestone dates, ACLED total-deaths estimate</li>
     </ul>
     <p class="caveat">Built for the "Recalibrating the Spring Revolution" political exchange workshop. Guesses, sliders, signposts and added assumptions stay in your own browser and are not shared. Figures update on different cycles; where sources disagree, both are shown.</p>
   </footer>
 </div>
+</div>
+<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-label="Sources"></aside>
 <div class="tip" id="tip"></div>
 
 <script>
@@ -567,8 +847,8 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- day counter & daily rates ---------- */
 const coup=new Date('2021-02-01T00:00:00');const today=new Date();
 const days=Math.floor((today-coup)/864e5)+1;$('#daynum').textContent=days.toLocaleString();
-const dataDays=Math.floor((new Date('2026-09-23')-coup)/864e5)+1;
-const rates=[[8420/dataDays,'people killed (AAPP verified)'],[31965/dataDays,'people arrested'],[4031000/dataDays,'people newly displaced, net'],[125000/dataDays,'homes burned (ACLED)']];
+const dataDays=Math.floor((new Date('2026-11-06')-coup)/864e5)+1;
+const rates=[[8658/dataDays,'people killed (AAPP verified)'],[32278/dataDays,'people arrested'],[4054900/dataDays,'people newly displaced, net'],[125000/dataDays,'homes burned (ACLED)']];
 $('#daily').innerHTML=rates.map(([v,l])=>`<div class="it"><b class="num">${v>=100?Math.round(v).toLocaleString():v.toFixed(1)}</b><span>${l}</span></div>`).join('');
 
 /* ---------- ticker ---------- */
@@ -591,16 +871,16 @@ tick();if(!reduced)setInterval(tick,9000);
 })();
 
 /* ---------- tabs ---------- */
-const TABS=['pulse','timeline','ground','actors','means','tensions','scenarios','recalibrate'];
+const TABS=['pulse','timeline','ground','people','actors','means','tensions','scenarios','recalibrate'];
 const tabs=$$('.tab');
-function go(id){tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));$$('.panel').forEach(p=>p.hidden=p.id!=='p-'+id);ls.set('sr-tab',id)}
+function go(id){tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));$$('.panel').forEach(p=>p.hidden=p.id!=='p-'+id);ls.set('sr-tab',id);window.scrollTo({top:0})}
 tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.tab)));
 const h=location.hash.replace('#','');go(TABS.includes(h)?h:(TABS.includes(ls.get('sr-tab'))?ls.get('sr-tab'):'pulse'));
 
 /* ---------- killed chart ---------- */
 (function(){
 const svg=$('#killed-chart');const W=720,H=260,L=56,R=20,T=20,B=36;
-const pts=[{d:'2021-02',v:0,n:'Coup, 1 Feb 2021'},{d:'2022-02',v:1500,a:1,n:'≈ one year on'},{d:'2023-02',v:3000,a:1,n:'≈ two years on'},{d:'2024-02',v:4500,a:1,n:'≈ three years on'},{d:'2024-12',v:6087,n:'31 Dec 2024'},{d:'2026-09',v:8420,n:'23 Sep 2026'}];
+const pts=[{d:'2021-02',v:0,n:'Coup, 1 Feb 2021'},{d:'2022-02',v:1500,a:1,n:'≈ one year on'},{d:'2023-02',v:3000,a:1,n:'≈ two years on'},{d:'2024-02',v:4500,a:1,n:'≈ three years on'},{d:'2024-12',v:6087,n:'31 Dec 2024'},{d:'2026-09',v:8420,n:'23 Sep 2026'},{d:'2026-11',v:8658,n:'6 Nov 2026'}];
 const t0=new Date('2021-01-01'),t1=new Date('2026-12-31');
 const x=d=>L+(new Date(d+'-01')-t0)/(t1-t0)*(W-L-R), y=v=>T+(1-v/9000)*(H-T-B);
 [0,2000,4000,6000,8000].forEach(v=>{svg.append(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),class:'grid'}));svg.append(el('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},v.toLocaleString()))});
@@ -609,13 +889,13 @@ for(let yr=2021;yr<=2026;yr++){const xx=x(yr+'-01');svg.append(el('text',{x:xx+4
 [['2023-10','Op. 1027'],['2025-03','Earthquake'],['2026-01','Election']].forEach(([d,l])=>{svg.append(el('line',{x1:x(d),x2:x(d),y1:T,y2:y(0),stroke:'var(--axis)','stroke-dasharray':'3 4'}));svg.append(el('text',{x:x(d)+4,y:T+10},l))});
 svg.append(el('line',{x1:L,x2:W-R,y1:y(0),y2:y(0),class:'axis'}));
 const path=pts.map((p,i)=>(i?'L':'M')+x(p.d)+','+y(p.v)).join(' ');
-svg.append(el('path',{d:path+` L${x('2026-09')},${y(0)} L${x('2021-02')},${y(0)} Z`,fill:'var(--s-crit)',opacity:'.10'}));
+svg.append(el('path',{d:path+` L${x('2026-11')},${y(0)} L${x('2021-02')},${y(0)} Z`,fill:'var(--s-crit)',opacity:'.10'}));
 svg.append(el('path',{d:path,fill:'none',stroke:'var(--s-crit)','stroke-width':'2','stroke-linejoin':'round'}));
 pts.forEach(p=>{const c=el('circle',{cx:x(p.d),cy:y(p.v),r:p.a?4:5,fill:p.a?'var(--surface)':'var(--s-crit)',stroke:'var(--s-crit)','stroke-width':'2'});
  const hit=el('circle',{cx:x(p.d),cy:y(p.v),r:16,fill:'transparent'});
  hit.addEventListener('mousemove',e=>showTip(e,`<b>${p.v.toLocaleString()}</b> killed<br>${p.n}${p.a?' (approx.)':''}`));hit.addEventListener('mouseleave',hideTip);
  svg.append(c,hit)});
-svg.append(el('text',{x:x('2026-09')-8,y:y(8420)-12,'text-anchor':'end',class:'strong'},'8,420'));
+svg.append(el('text',{x:x('2026-11')-8,y:y(8658)-12,'text-anchor':'end',class:'strong'},'8,658'));
 svg.append(el('text',{x:x('2024-12')-8,y:y(6087)-12,'text-anchor':'end',class:'lbl'},'6,087'));
 })();
 
@@ -651,84 +931,132 @@ svg.append(el('text',{x:0,y:140,class:'strong'},'135,000 conscripted · each squ
 svg.append(el('text',{x:0,y:158},'40% lost to death, injury, desertion or defection'));
 })();
 
-/* ---------- cartogram ---------- */
-const RG=[
-{id:'kachin',n:'Kachin',c:2,r:0,st:'con',s:'KIO strongholds and most of the countryside; the military holds Myitkyina and Bhamo under pressure. In Sep 2026 the KIA cut Irrawaddy supply lines and seized a border base. Rare-earth mining zones near the Chinese border are a prize for every side.',q:'What does the KIO owe SCEF, and what does SCEF owe the KIO?'},
-{id:'sagaing',n:'Sagaing',c:1,r:1,st:'con',s:'The heart of Anyar resistance and of the airstrike campaign. PDF and NUG township administrations run rural areas; the military took back Khampat in June 2026 and towns along the Mandalay corridor. Roughly 40% of 2026 mass-killing deaths were here and in Magway.',q:'Can a rural-held region be governed while its towns are bombed?'},
-{id:'shan_n',n:'Shan (North)',c:3,r:1,st:'cf',s:'Where China redrew the map. MNDAA returned Lashio in Apr 2025 and, with the TNLA, sits under a Beijing-brokered ceasefire. The 2026 Kutkai fighting shows how brittle those lines are.',q:'Is a frozen front a loss, a pause, or a new border?'},
-{id:'chin',n:'Chin',c:0,r:2,st:'res',s:'Chin forces hold most of the state outside Hakha and Falam, under two rival interim frameworks. Refugee flows into Mizoram make India a stakeholder.',q:'Which Chin framework does the federal project recognise?'},
-{id:'mandalay',n:'Mandalay',c:2,r:2,st:'con',s:'The military retook Thabeikkyin, Singu and Tagaung in 2026 and partly reopened the Mandalay–Muse trade route. The 2025 earthquake hit here hardest. Countryside contested; the city under tight surveillance.',q:'What did the earthquake change about legitimacy in the centre?'},
-{id:'shan_s',n:'Shan (S & E)',c:4,r:2,st:'cf',s:'UWSA territory and regime-held towns; largely outside the war by choice. The UWSA has been pressed by Beijing to stop supplying the resistance.',q:'What price would bring the Wa in?'},
-{id:'magway',n:'Magway',c:1,r:3,st:'con',s:'Anyar’s second front. Rural PDF control, heavy arson, oil fields that fund the regime. Expressway ambushes in Sep 2026 show reach into regime logistics.',q:'Who owns the oil when the war ends?'},
-{id:'npt',n:'Naypyitaw',c:2,r:3,st:'reg',s:'Seat of the new administration and the parliament that convened in March 2026. Drone strikes have reached it; control has not been contested on the ground.',q:'What does a capital signify when it governs a third of the country?'},
-{id:'kayah',n:'Kayah (Karenni)',c:3,r:3,st:'res',s:'The Interim Executive Council administers most of the state; the military holds Loikaw under siege conditions. The most advanced experiment in resistance governance.',q:'Is Karenni the model or the exception?'},
-{id:'rakhine',n:'Rakhine',c:0,r:4,st:'res',s:'The Arakan Army holds 14 of 17 townships; Sittwe and Kyaukphyu remain regime enclaves. The AA is the country’s most powerful armed group, engaged by SCEF but not in it. Rohingya displacement continues in both directions.',q:'What does a federal union offer a state that has already won?'},
-{id:'bago',n:'Bago',c:2,r:4,st:'con',s:'Regime-held corridor with PDF activity in the west and KNU in the east; ambushes on the Yangon–Mandalay expressway in Sep 2026.',q:'How exposed is the regime’s spine?'},
-{id:'kayin',n:'Kayin (Karen)',c:3,r:4,st:'con',s:'KNU districts, Myawaddy trade and scam-centre politics with the BGF. Three months of heavy fighting in Mutraw in 2026.',q:'Can the KNU hold both the border economy and the moral high ground?'},
-{id:'ayeyarwady',n:'Ayeyarwady',c:1,r:5,st:'reg',s:'The delta is regime core, with AA incursions in the northwest in 2026 and blackouts in five townships. The rice bowl the regime cannot afford to lose.',q:'What happens if the AA reaches the delta?'},
-{id:'yangon',n:'Yangon',c:2,r:5,st:'reg',s:'Regime core, the CDM’s birthplace, and the most surveilled city in the country. Underground networks persist; open protest does not.',q:'What does the urban movement need from the borderlands?'},
-{id:'mon',n:'Mon',c:3,r:6,st:'con',s:'Regime towns, NMSP ambivalence, and PDF activity around Bilin and Ye. A quiet front that matters for the southern corridor.',q:'Where does Mon politics sit in a Karen-Karenni-Bamar alliance?'},
-{id:'tanintharyi',n:'Tanintharyi',c:3,r:7,st:'con',s:'Long coastline, resistance-held countryside, regime-held Dawei and Myeik. Thai border trade and gas pipelines run through it.',q:'Whose gas, whose coast?'}
+
+/* ---------- timeline v2.1 ---------- */
+const CATS={mil:{n:'Military',c:'var(--s-crit)'},pol:{n:'Political',c:'var(--s-res)'},hum:{n:'Humanitarian',c:'var(--s-hum)'},intl:{n:'International',c:'var(--s-junta)'}};
+const PH=[
+ {a:'2021-02-01',b:'2021-09-07',n:'Uprising & CDM',s:'Mass protest, general strike and the founding assumption that non-cooperation could make the country ungovernable.'},
+ {a:'2021-09-07',b:'2023-10-27',n:'Armed turn & attrition',s:'The people’s defensive war, the rise of PDFs, collective punishment in Anyar, executions. A grinding two years.'},
+ {a:'2023-10-27',b:'2025-01-01',n:'Breakthrough: Operation 1027',s:'EAOs take regional commands and border towns; the regime answers with conscription and airpower.'},
+ {a:'2025-01-01',b:'2025-12-28',n:'China’s hand, the quake',s:'Lashio returned, ceasefires imposed, aid cut, an earthquake absorbed. The map freezes on Beijing’s terms.'},
+ {a:'2025-12-28',b:'2026-04-11',n:'Election',s:'Three rounds, 54% turnout where voting was possible, a parliament 86% military-aligned.'},
+ {a:'2026-04-11',b:'2026-12-31',n:'Consolidation',s:'A president, a carried-over cabinet, corridor recapture, a peak in attacks on civilians, and a resistance seeking one political address.'}
 ];
+const EV=[
+{d:'2021-02-01',t:'The coup',k:'pol',a:['Regime','CDM'],s:'The military detains the elected government and forms the State Administration Council. Mass protests and the Civil Disobedience Movement follow within days.',w:'Set the movement’s founding assumption: that mass non-cooperation could make the country ungovernable.'},
+{d:'2021-04-16',t:'National Unity Government formed',k:'pol',a:['NUG','CRPH'],s:'Ousted lawmakers and ethnic representatives announce a parallel government. The People’s Defence Force follows on 5 May.',w:'Created a single address for the world, and a permanent argument about whether it speaks for the whole resistance.'},
+{d:'2021-09-07',t:'People’s defensive war declared',k:'mil',a:['NUG','PDF'],s:'The NUG calls for nationwide armed resistance; PDF units multiply across Sagaing, Magway and the borderlands.',w:'Turned a civic uprising into a war of attrition the regime was built to fight.'},
+{d:'2021-12-24',t:'Mo So massacre',k:'mil',a:['Regime'],s:'More than 35 civilians, including aid workers, killed and burned in Kayah State.',w:'Established the regime’s pattern of collective punishment and the humanitarian sector’s exposure.'},
+{d:'2022-07-23',t:'First executions in decades',k:'pol',a:['Regime'],s:'The regime executes four political prisoners, including Zayar Thaw and Ko Jimmy.',w:'Closed the door on negotiated de-escalation in the movement’s eyes.'},
+{d:'2023-10-27',t:'Operation 1027',k:'mil',a:['EAOs','AA','China'],s:'The Three Brotherhood Alliance launches its northern Shan offensive. Laukkai falls in January 2024; the Arakan Army reopens its front in November 2023.',w:'Proved the military could lose territory at scale, and that EAOs, not PDFs, would decide where.'},
+{d:'2024-02-10',t:'Conscription law activated',k:'pol',a:['Regime'],s:'The regime enforces the 2010 conscription law. Progressive Voice later documents around 135,000 conscripted with heavy losses and desertions.',w:'Bought the regime bodies at the price of a generation’s exodus and a new stream of defections.'},
+{d:'2024-08-03',t:'Lashio falls',k:'mil',a:['EAOs','China'],s:'The MNDAA captures the North-Eastern Command headquarters, the first regional command lost since the coup.',w:'The high-water mark of the northern offensive, and the moment Beijing decided it had gone far enough.'},
+{d:'2024-12-20',t:'Arakan Army takes Ann',k:'mil',a:['AA'],s:'Western Command falls. By 2026 the AA holds 14 of Rakhine’s 17 townships.',w:'Produced the country’s first near-complete ethnic state outside regime control.'},
+{d:'2025-02-01',t:'US aid cuts',k:'intl',a:['International'],s:'23 of 26 USAID awards cancelled; $259M of 2025 aid withdrawn. The US had provided 26% of all grant aid to Myanmar.',w:'Removed the largest single funder of civil society, media and cross-border aid in one quarter.'},
+{d:'2025-03-28',t:'Sagaing earthquake',k:'hum',a:['Regime','International'],s:'A magnitude 7.7 quake kills roughly 3,800 people and devastates Mandalay and Sagaing. Both sides announce pauses; airstrikes continue within days.',w:'Showed the regime could absorb foreign relief without conceding access, and gave it a diplomatic opening.'},
+{d:'2025-04-22',t:'Lashio handed back',k:'intl',a:['EAOs','China','Regime'],s:'Under Chinese pressure the MNDAA returns Lashio to the military.',w:'Made explicit that the northern alliance’s gains are held on Beijing’s terms.'},
+{d:'2025-07-31',t:'SAC dissolved, election announced',k:'pol',a:['Regime'],s:'Power passes to the National Defence and Security Council as the regime prepares a staged election.',w:'Began the conversion of a junta into a nominally civilian administration.'},
+{d:'2025-12-28',t:'Phased election begins',k:'pol',a:['Regime'],s:'Three rounds run to 25 January 2026. Turnout is 54% where voting happens; large areas cannot vote at all.',w:'Created a legitimacy claim that neighbours, not citizens, would judge.'},
+{d:'2026-01-31',t:'USDP declared winner',k:'pol',a:['Regime'],s:'The military-backed party takes 339 of 420 contested seats.',w:'Over 86% of parliament military-aligned: a constitution rewritten by arithmetic rather than amendment.'},
+{d:'2026-03-01',t:'SCEF alliance formed',k:'pol',a:['NUG','CRPH','EAOs','AA'],s:'The Steering Council for the Emergence of a Federal Democratic Union brings NUG, CRPH, KIO, KNU, CNF and KNPP under one political roof; it has engaged 14 more groups including the AA.',w:'The resistance’s first serious attempt at a joint political address, five years in.'},
+{d:'2026-03-16',t:'Parliament convenes',k:'pol',a:['Regime','International'],s:'The first sitting since the coup, dominated by USDP and military appointees.',w:'Gave ASEAN and Beijing an institution to deal with.'},
+{d:'2026-04-03',t:'Coup leader elected president',k:'pol',a:['Regime'],s:'Min Aung Hlaing takes office on 11 April with a cabinet carried over from the junta. ICG calls it consolidation, not transition.',w:'Removed the fiction of a transitional junta; the coup is now the state.'},
+{d:'2026-05-15',t:'Attacks on civilians peak',k:'mil',a:['Regime','PDF'],s:'ACLED records the highest level of direct attacks on civilians since February 2024; 450+ killed in mass killings in the first half of the year.',w:'Disproved the hope that an elected face would moderate the campaign in Anyar.'},
+{d:'2026-06-20',t:'Khampat retaken',k:'mil',a:['Regime','PDF','International'],s:'The military recovers the India border trade hub, its eighth town of the year. It has now recovered 22 of 101 towns lost.',w:'Signalled a strategy of retaking trade corridors and investment zones rather than the whole map.'},
+{d:'2026-07-13',t:'Humanitarian plan 43% funded',k:'hum',a:['International'],s:'$382M of $890M received. 16.2M people in need, 4M displaced, 1.6M reached in the first quarter.',w:'The response now reaches a third of its own target; access, not money alone, is the constraint.'},
+{d:'2026-09-18',t:'Kachin and Arakan counter-offensives',k:'mil',a:['EAOs','AA','Regime'],s:'KIA cuts Irrawaddy supply lines near Bhamo and seizes a border base; the AA repels an offensive around Sittwe. The regime’s 2026 campaign yields little new ground.',w:'The stalemate holds in both directions: the regime cannot retake the periphery, the resistance cannot take the centre.'},
+{d:'2026-10-08',t:'Malaysia receives the president',k:'intl',a:['Regime','International'],s:'Anwar Ibrahim welcomes Min Aung Hlaing in Putrajaya with a guard of honour, his first visit since the coup, and speaks of working toward Myanmar’s "full reintegration into ASEAN". Protests in Kuala Lumpur. The 49th ASEAN Summit in Manila (10–12 Nov) is the next test.',w:'Bangkok and now Kuala Lumpur are moving; Jakarta and Manila are the remaining holdouts on accepting the election.'},
+{d:'2026-10-27',t:'Battle for Ngapyi Island',k:'mil',a:['AA','Regime'],s:'Two regime amphibious landings off Sittwe (6 Oct and 21 Oct) are driven back; most remaining troops surrender by 27 Oct. On 26 Oct the AA sinks two navy vessels at the mouth of the Kaladan. Around 7,000 regime troops are reported in the Sittwe area.',w:'The regime’s main 2026 bid to retake ground in Rakhine has stalled at the water’s edge.'},
+{d:'2026-11-02',t:'Thailand warns the regime',k:'intl',a:['Regime','EAOs','International'],s:'After regime airstrikes on KNU-held crossings damage a clinic, temple and offices on the Thai side near Mae Sam Laep, PM Anutin warns Myanmar’s military, orders increased patrols and moves troops and aircraft to the border. The regime had written to Thai authorities threatening traders who supply KNU areas.',w:'The war’s spillover now strains the very re-engagement Bangkok championed in August.'},
+{d:'2026-11-03',t:'Washington opens the door',k:'intl',a:['Regime','NUG','International'],s:'A US Integrated Country Strategy calls dealing with the military-backed government unavoidable and sets four goals, including peace and regional influence, with access to rare earths in view. It follows a secret US visit to Naypyitaw in September, talks in Tokyo in October and the 9 Oct delisting of a sanctioned tycoon’s daughter. The NUG warns against legitimising the regime.',w:'The largest Western backer of non-recognition is now an engager; the resistance’s diplomatic baseline has moved.'},
+{d:'2026-11-06',t:'By-elections set for April 2027',k:'pol',a:['Regime'],s:'The election commission schedules votes on 4 April 2027 in 55 constituencies (34 lower house, 5 upper house, 16 state and regional), vacated by representatives who took government posts. At least seven are in towns the military recently retook; several are in areas still fighting.',w:'Elections become a tool for certifying recaptured territory, not only for staffing parliament.'}
+,{d:'2026-11-04',t:'Hospitals, schools and markets struck',k:'hum',a:['Regime'],s:'A run of airstrikes: over 50 killed at a Kyauktaw market (28 Sep), a refugee-camp school in Loikaw (31 Oct), a maternity hospital in Myauk Oo (1 Nov), at least 12 including a doctor and two nurses at a Kawlin hospital (4 Nov), and 11 at a school in Kani (7 Nov). AAPP verified 103 killings in October.',w:'The new administration’s air campaign has not moderated; protected sites remain targets.'}
+];
+const ACTORS_TL=['Regime','NUG','CRPH','PDF','CDM','EAOs','AA','China','International'];
+let tlOn=new Set(Object.keys(CATS)), tlAct=null, tlPhase=null;
+const stars=new Set(ls.get('sr-stars',[]));
+function fmt(d){return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+const dayOf=d=>Math.floor((new Date(d)-coup)/864e5)+1;
+const T0=new Date('2021-01-01'),T1=new Date('2026-12-31');
+function chip(parent,label,on,color,fn){const b=document.createElement('button');b.className='chip';if(color)b.style.setProperty('--c',color);b.setAttribute('aria-pressed',on);b.innerHTML=(color?'<i></i>':'')+label;b.onclick=()=>fn(b);parent.append(b);return b}
+Object.entries(CATS).forEach(([k,c])=>chip($('#tl-filters'),c.n,true,c.c,b=>{tlOn.has(k)?tlOn.delete(k):tlOn.add(k);if(!tlOn.size)tlOn.add(k);b.setAttribute('aria-pressed',tlOn.has(k));drawRiver()}));
+const actBtns={};ACTORS_TL.forEach(a=>actBtns[a]=chip($('#tl-actors'),a,false,null,b=>{tlAct=tlAct===a?null:a;Object.entries(actBtns).forEach(([k,x])=>x.setAttribute('aria-pressed',k===tlAct));drawRiver()}));
+function visible(e){return tlOn.has(e.k)&&(!tlAct||e.a.includes(tlAct))}
+function inPhase(e,p){return e.d>=p.a&&(e.d<p.b||(p===PH[PH.length-1]&&e.d>=p.a))}
+function drawScrub(){
+ const svg=$('#scrub');svg.innerHTML='';const W=1100,L=20,R=20,Y=70;const x=d=>L+(new Date(d)-T0)/(T1-T0)*(W-L-R);
+ PH.forEach((p,i)=>{const x1=x(p.a),x2=x(p.b);const g=el('g',{class:'ph'+(tlPhase===i?' on':'')});g.append(el('rect',{x:x1,y:Y+14,width:x2-x1-3,height:40,rx:4}));g.append(el('text',{x:x1+8,y:Y+31},p.n));g.append(el('text',{x:x1+8,y:Y+46,class:'n'},EV.filter(e=>inPhase(e,p)).length+' events'));g.addEventListener('click',()=>{tlPhase=tlPhase===i?null:i;drawScrub();drawRiver()});svg.append(g)});
+ svg.append(el('line',{x1:L,x2:W-R,y1:Y,y2:Y,class:'axis','stroke-width':'1.5'}));
+ for(let yr=2021;yr<=2026;yr++){const xx=x(yr+'-01-01');svg.append(el('line',{x1:xx,x2:xx,y1:Y-6,y2:Y+6,class:'axis'}));svg.append(el('text',{x:xx+5,y:Y+70,class:'yr'},yr))}
+ let lastX=-99,lift=0;
+ EV.forEach((e,i)=>{const xx=x(e.d);lift=(xx-lastX<16)?lift+1:0;lastX=xx;const yy=Y-14-lift*14;const vis=visible(e)&&(tlPhase==null||inPhase(e,PH[tlPhase]));
+  const c=el('circle',{cx:xx,cy:yy,r:stars.has(i)?7:5,fill:vis?CATS[e.k].c:'var(--surface-2)',stroke:stars.has(i)?'var(--ink)':'none','stroke-width':'2',class:'dot'});
+  c.addEventListener('mousemove',ev=>showTip(ev,`<b>${fmt(e.d)}</b><br>${e.t}`));c.addEventListener('mouseleave',hideTip);
+  c.addEventListener('click',()=>{const n=$('#evc-'+i);if(n){n.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});n.classList.add('flash');setTimeout(()=>n.classList.remove('flash'),1400)}});svg.append(c)});
+}
+function drawRiver(){
+ const river=$('#river');river.innerHTML='';let shown=0;
+ PH.forEach((p,pi)=>{if(tlPhase!=null&&tlPhase!==pi)return;const evs=EV.map((e,i)=>({e,i})).filter(o=>inPhase(o.e,p)&&visible(o.e));if(!evs.length)return;shown+=evs.length;
+  const sec=document.createElement('div');sec.className='phase';
+  sec.innerHTML=`<div class="ph-head"><div class="eyebrow">Phase ${pi+1} of 6</div><h3>${p.n}</h3><div class="range">${fmt(p.a)} → ${pi===PH.length-1?'now':fmt(p.b)}</div><p>${p.s}</p><div class="cnt">${evs.length} of ${EV.filter(e=>inPhase(e,p)).length} events shown</div></div><div class="evs">${evs.map(({e,i})=>`<article class="evc" id="evc-${i}" style="--c:${CATS[e.k].c}"><div class="hd"><span class="d">${fmt(e.d)}</span><span class="day">day ${dayOf(e.d).toLocaleString()}</span><span class="cat">${CATS[e.k].n}</span></div><button class="star" data-i="${i}" aria-pressed="${stars.has(i)}">${stars.has(i)?'★ Turning point':'☆ Turning point'}</button><h4>${e.t}</h4><p>${e.s}</p><div class="why">Why it mattered: ${e.w}</div><div class="acts">${e.a.map(a=>`<span>${a}</span>`).join('')}</div></article>`).join('')}</div>`;
+  river.append(sec)});
+ $('#tl-count').textContent=`${shown} of ${EV.length} events`;
+ $$('#river .star').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(stars.has(i))stars.delete(i);else{if(stars.size>=3){$('#mytp').textContent='Three already starred. Un-star one first.';return}stars.add(i)}ls.set('sr-stars',[...stars]);drawScrub();drawRiver();drawMyTP()});
+ drawMyTP();
+}
+function drawMyTP(){const arr=[...stars].sort((a,b)=>a-b).map(i=>`${fmt(EV[i].d)}: ${EV[i].t}`);$('#mytp').textContent=arr.length?arr.join(' · '):'None starred yet. Star up to three events above.'}
+$('#mytp-copy').onclick=()=>{const t=[...stars].sort((a,b)=>a-b).map(i=>`${fmt(EV[i].d)} — ${EV[i].t}`).join('\n');navigator.clipboard.writeText(t).catch(()=>{})};
+$('#mytp-clear').onclick=()=>{stars.clear();ls.set('sr-stars',[]);drawScrub();drawRiver()};
+drawScrub();drawRiver();
+
+/* ---------- ground v2.1 ---------- */
+const RG=[
+{id:'kachin',n:'Kachin',c:3,r:0,st:'con',mines:null,idp:2,actors:['kio','reg','cn'],facts:[['Held by','KIO in the countryside; military in Myitkyina and Bhamo'],['Economy','Rare-earth and jade mining zones on the China border'],['Neighbour','China (Yunnan)']],moves:[['r','6 Nov 2026: battle at Mawlu on the Kachin–Sagaing border'],['r','Sep 2026: KIA cuts Irrawaddy supply lines, downs a Y-12, seizes a border base'],['r','2026: KIA raids on the Bhamo–Shwegu river route']],s:'KIO strongholds and most of the countryside; the military holds Myitkyina and Bhamo under pressure. Rare-earth mining near the Chinese border is a prize for every side.',q:'What does the KIO owe SCEF, and what does SCEF owe the KIO?'},
+{id:'sagaing',n:'Sagaing',c:2,r:1,st:'con',mines:null,idp:3,actors:['pdf','nug','reg','in'],facts:[['Held by','PDF and NUG township administrations rural; military in towns and along the corridor'],['Violence','Heaviest airstrike and arson region; ~40% of 2026 mass-killing deaths in Anyar'],['Neighbour','India (Manipur)']],moves:[['j','4 Nov 2026: airstrike on a Kawlin hospital kills at least 12'],['r','6 Nov 2026: fighting at Mawlu on the Mandalay–Myitkyina highway'],['j','20 Jun 2026: military retakes Khampat, the India border trade hub'],['j','2026: corridor towns retaken along the Mandalay road']],s:'The heart of Anyar resistance and of the airstrike campaign. PDF and NUG administrations run rural areas; the military took back Khampat and corridor towns in 2026.',q:'Can a rural-held region be governed while its towns are bombed?'},
+{id:'shan_n',n:'Shan (North)',c:4,r:1,st:'cf',mines:49,idp:2,actors:['tnla','mndaa','cn','reg'],facts:[['Held by','MNDAA and TNLA zones under Chinese-brokered ceasefire; military back in Lashio'],['Mines','Most landmine casualties of any state in Q1 2026 (49)'],['Neighbour','China (Yunnan)']],moves:[['r','30 Oct 2026: Kachin forces ambush a column reinforcing Momeik'],['j','Oct 2026: regime threatens Kokang over 1027 gains as China reopens border trade with northern groups'],['j','Apr 2025: Lashio returned to the military under Chinese pressure'],['j','2026: fighting around Kutkai tests the ceasefire lines']],s:'Where China redrew the map. MNDAA returned Lashio in Apr 2025 and, with the TNLA, sits under a Beijing-brokered ceasefire. The 2026 Kutkai fighting shows how brittle those lines are.',q:'Is a frozen front a loss, a pause, or a new border?'},
+{id:'chin',n:'Chin',c:1,r:2,st:'res',mines:null,idp:2,actors:['cnf','in'],facts:[['Held by','Chin forces outside Hakha and Falam'],['Governance','Chinland Council and ICNCC, rival frameworks'],['Neighbour','India (Mizoram), 87,500 refugees in India']],moves:[['r','Early Oct 2026: a regime column toward Kyindwe reportedly destroyed after four days'],['r','2026: Chin forces consolidate around the Indian border']],s:'Chin forces hold most of the state outside Hakha and Falam, under two rival interim frameworks. Refugee flows into Mizoram make India a stakeholder.',q:'Which Chin framework does the federal project recognise?'},
+{id:'mandalay',n:'Mandalay',c:3,r:2,st:'con',mines:46,idp:2,actors:['reg','pdf'],facts:[['Held by','Military in the city and retaken towns; contested countryside'],['Mines','46 casualties in Q1 2026, second highest'],['2025','Epicentre of the March earthquake']],moves:[['j','2026: Thabeikkyin, Singu and Tagaung retaken; Mandalay–Muse route partly reopened']],s:'The military retook Thabeikkyin, Singu and Tagaung in 2026 and partly reopened the Mandalay–Muse trade route. The 2025 earthquake hit here hardest.',q:'What did the earthquake change about legitimacy in the centre?'},
+{id:'shan_s',n:'Shan (S & E)',c:5,r:2,st:'cf',mines:null,idp:1,actors:['uwsa','reg','th'],facts:[['Held by','UWSA territory and regime-held towns'],['Posture','Largely outside the war by choice'],['Neighbour','China, Laos, Thailand']],moves:[['j','2025–26: Beijing presses the UWSA to stop supplying the resistance']],s:'UWSA territory and regime-held towns; largely outside the war by choice.',q:'What price would bring the Wa in?'},
+{id:'magway',n:'Magway',c:2,r:3,st:'con',mines:41,idp:3,actors:['pdf','reg'],facts:[['Held by','PDF rural control; military in towns and oil fields'],['Mines','41 casualties in Q1 2026'],['Displacement','200,000+ newly displaced by conflict in 2026 (Health Cluster)']],moves:[['r','3 Oct 2026: PDFs drive ~150 troops out of Mindon after a month-long siege; 29–30 Oct convoys from weapons factory No. 22 hit'],['r','Sep 2026: PDF ambushes on regime convoys'],['j','2026: military sweeps and arson in the oil belt']],s:'Anyar’s second front. Rural PDF control, heavy arson, oil fields that fund the regime, and over 200,000 newly displaced in 2026.',q:'Who owns the oil when the war ends?'},
+{id:'npt',n:'Naypyitaw',c:3,r:3,st:'reg',mines:null,idp:0,actors:['reg','asean','cn'],facts:[['Held by','Regime core; seat of the new administration'],['2026','Parliament convened 16 Mar; president sworn in 11 Apr']],moves:[['j','6 Nov 2026: by-elections set for 4 Apr 2027 in 55 constituencies'],['j','Apr 2026: presidency and cabinet installed']],s:'Seat of the new administration and the parliament that convened in March 2026. Drone strikes have reached it; control has not been contested on the ground.',q:'What does a capital signify when it governs a third of the country?'},
+{id:'kayah',n:'Kayah (Karenni)',c:4,r:3,st:'res',mines:null,idp:3,actors:['knpp','reg','th'],facts:[['Held by','Karenni forces; military in Loikaw under siege conditions'],['Governance','Interim Executive Council, the most advanced resistance administration'],['Neighbour','Thailand (Mae Hong Son)']],moves:[['r','7 Oct 2026: Karenni forces repel a fifth column toward Loikaw in four months'],['j','31 Oct 2026: Loikaw refugee-camp school bombed, 3 children killed'],['r','2026: IEC extends services across most of the state']],s:'The Interim Executive Council administers most of the state; the military holds Loikaw under siege conditions.',q:'Is Karenni the model or the exception?'},
+{id:'rakhine',n:'Rakhine',c:1,r:4,st:'res',mines:null,idp:3,actors:['aa','reg','bd','in'],facts:[['Held by','Arakan Army, 14 of 17 townships; Sittwe and Kyaukphyu regime enclaves'],['Governance','Arakan People’s Authority'],['Neighbour','Bangladesh, 1.2M Rohingya refugees; floods hit 100,000 in 2026']],moves:[['r','Oct–Nov 2026: AA repels two landings on Ngapyi Island, sinks two navy vessels (26 Oct), attacks Shwemingan naval base (6 Nov)'],['r','Sep 2026: AA repels a regime offensive around Sittwe, takes outposts'],['r','2026: AA probes into the Ayeyarwady delta']],s:'The Arakan Army holds 14 of 17 townships; Sittwe and Kyaukphyu remain regime enclaves. The AA is the most powerful armed group in the country, engaged by SCEF but not in it.',q:'What does a federal union offer a state that has already won?'},
+{id:'bago',n:'Bago',c:3,r:4,st:'con',mines:null,idp:1,actors:['reg','pdf','knu'],facts:[['Held by','Regime corridor; PDF west, KNU east'],['Route','Yangon–Mandalay expressway']],moves:[['r','Sep 2026: expressway ambushes on regime convoys']],s:'Regime-held corridor with PDF activity in the west and KNU in the east.',q:'How exposed is the regime’s spine?'},
+{id:'kayin',n:'Kayin (Karen)',c:4,r:4,st:'con',mines:null,idp:2,actors:['knu','reg','th'],facts:[['Held by','KNU districts; military and BGF around Myawaddy'],['Economy','Border trade, scam compounds (5,300+ still held, Jun 2026)'],['Neighbour','Thailand (Mae Sot); nine camps host 107,000']],moves:[['j','Oct–Nov 2026: regime strikes KNU border crossings; spillover hits the Thai side near Mae Sam Laep'],['r','2026: three months of fighting in Mutraw; KNU strikes supply corridors'],['j','2025–26: scam-centre crackdowns, then a comeback in Shwe Kokko']],s:'KNU districts, Myawaddy trade and scam-centre politics with the BGF. Three months of heavy fighting in Mutraw in 2026.',q:'Can the KNU hold both the border economy and the moral high ground?'},
+{id:'ayeyarwady',n:'Ayeyarwady',c:2,r:5,st:'reg',mines:null,idp:1,actors:['reg','aa'],facts:[['Held by','Regime core, the rice bowl'],['2026','AA incursions in the northwest; blackouts in five townships']],moves:[['r','2026: AA attacks in the northwest delta']],s:'The delta is regime core, with AA incursions in the northwest in 2026. The rice bowl the regime cannot afford to lose.',q:'What happens if the AA reaches the delta?'},
+{id:'yangon',n:'Yangon',c:3,r:5,st:'reg',mines:null,idp:0,actors:['reg','cdm'],facts:[['Held by','Regime core'],['Control','IMEI tracking, PSMS surveillance, 20,000+ online detentions nationally'],['Movement','CDM’s birthplace; underground networks persist']],moves:[['j','2026: IMEI registration and monitoring systems go live']],s:'Regime core, the CDM’s birthplace, and the most surveilled city in the country.',q:'What does the urban movement need from the borderlands?'},
+{id:'mon',n:'Mon',c:4,r:5,st:'con',mines:null,idp:1,actors:['reg','pdf','th'],facts:[['Held by','Regime towns; NMSP ambivalent; PDF around Bilin and Ye'],['Neighbour','Thailand']],moves:[['j','2026: communication blackouts in Bilin']],s:'Regime towns, NMSP ambivalence, and PDF activity around Bilin and Ye. A quiet front that matters for the southern corridor.',q:'Where does Mon politics sit in a Karen-Karenni-Bamar alliance?'},
+{id:'tanintharyi',n:'Tanintharyi',c:4,r:6,st:'con',mines:null,idp:1,actors:['pdf','reg','th'],facts:[['Held by','Resistance countryside; military in Dawei and Myeik'],['Economy','Thai border trade, gas pipelines'],['Neighbour','Thailand']],moves:[['j','2026: blackouts in Thayetchaung during operations']],s:'Long coastline, resistance-held countryside, regime-held Dawei and Myeik. Thai border trade and gas pipelines run through it.',q:'Whose gas, whose coast?'}
+];
+const NB=[{id:'bd',n:'Bangladesh',c:0,r:4,s:'1,206,500 refugees'},{id:'in',n:'India',c:0,r:2,s:'87,600 refugees'},{id:'cn',n:'China',c:5,r:0,s:'arms, ceasefires'},{id:'th',n:'Thailand',c:5,r:5,s:'136,500 refugees'}];
 const STC={res:'var(--s-res)',con:'var(--s-hum)',reg:'var(--s-junta)',cf:'var(--ink-3)'};
 const STN={res:'Largely resistance / EAO',con:'Contested, resistance rural',reg:'Regime core',cf:'Ceasefire / third-party'};
+const IDPN=['Low','Moderate','High','Very high'];
+let layer='control',selRegion='rakhine';
 (function(){
- const svg=$('#carto');const S=100,G=8,ox=20,oy=20;
- RG.forEach(rg=>{const g=el('g',{class:'t'});g.dataset.id=rg.id;const x=ox+rg.c*(S+G),y=oy+rg.r*(S-32);
-  const rect=el('rect',{x,y,width:S,height:S-40,fill:STC[rg.st],opacity:rg.st==='reg'?'.7':'1'});
-  g.append(rect,el('text',{x:x+S/2,y:y+28},rg.n),el('text',{x:x+S/2,y:y+44,class:'s'},{res:'Resistance',con:'Contested',reg:'Regime core',cf:'Ceasefire'}[rg.st]));
-  g.addEventListener('click',()=>selR(rg.id));svg.append(g)});
- function selR(id){$$('#carto .t').forEach(t=>t.classList.toggle('sel',t.dataset.id===id));const r=RG.find(x=>x.id===id);
-  $('#region').innerHTML=`<div class="eyebrow">State / region</div><h3>${r.n}</h3><div class="st" style="color:${STC[r.st]}">${STN[r.st]}</div><p>${r.s}</p><div class="src" style="border-left:2px solid var(--accent);padding-left:10px;margin-top:12px;color:var(--ink-2);font-family:var(--body);font-size:13px">For the room: ${r.q}</div>`}
- selR('rakhine');
+ const svg=$('#carto');const S=104,G=8,ox=16,oy=16,H=64;const px=c=>ox+c*(S+G),py=r=>oy+r*(H+10);
+ function draw(){svg.innerHTML='';
+  NB.forEach(nb=>{const g=el('g',{class:'nb'});g.append(el('rect',{x:px(nb.c),y:py(nb.r),width:S,height:H}));g.append(el('text',{x:px(nb.c)+S/2,y:py(nb.r)+27},nb.n));g.append(el('text',{x:px(nb.c)+S/2,y:py(nb.r)+43,class:'s'},nb.s));g.addEventListener('click',()=>{go('actors');window.dispatchEvent(new CustomEvent('selActor',{detail:nb.id}))});svg.append(g)});
+  RG.forEach(rg=>{const g=el('g',{class:'t'+(rg.id===selRegion?' sel':'')});g.dataset.id=rg.id;const x=px(rg.c),y=py(rg.r);
+   let fill=STC[rg.st],op=rg.st==='reg'?'.7':'1',sub='';
+   if(layer==='control')sub={res:'Resistance',con:'Contested',reg:'Regime core',cf:'Ceasefire'}[rg.st];
+   if(layer==='mines'){if(rg.mines){fill='var(--s-crit)';op=String(.45+rg.mines/49*.55);sub=rg.mines+' casualties'}else{fill='var(--surface-2)';op='1';sub='outside top 3'}}
+   if(layer==='idp'){fill='var(--s-hum)';op=String(.25+rg.idp*.25);sub=IDPN[rg.idp]}
+   if(layer==='moves'){fill='var(--surface-2)';op='1';sub=rg.moves.length+' move'+(rg.moves.length>1?'s':'')}
+   g.append(el('rect',{x,y,width:S,height:H,fill,opacity:op}));
+   const light=layer==='mines'&&!rg.mines||layer==='moves'||layer==='idp'&&rg.idp<2;
+   g.append(el('text',{x:x+S/2,y:y+27,fill:light?'var(--ink)':'#fff'},rg.n));g.append(el('text',{x:x+S/2,y:y+44,class:'s',fill:light?'var(--ink-2)':'#fff'},sub));
+   if(layer==='moves')rg.moves.forEach((m,i)=>g.append(el('circle',{cx:x+12+i*14,cy:y+H-10,r:5,class:'pip '+m[0]})));
+   g.addEventListener('click',()=>{selRegion=rg.id;draw();showRegion()});svg.append(g)});
+  const keys={control:[['var(--s-res)','Largely resistance / EAO'],['var(--s-hum)','Contested, resistance rural'],['var(--s-junta)','Regime core'],['var(--ink-3)','Ceasefire / third-party']],moves:[['var(--s-res)','Resistance move, 2026'],['var(--s-junta)','Regime move, 2026']],mines:[['var(--s-crit)','Casualties, Q1 2026 (darker = more)'],['var(--surface-2)','Not among top three states']],idp:[['var(--s-hum)','Displacement pressure, light to dark']]};
+  $('#carto-key').innerHTML=keys[layer].map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('');
+  $('#carto-src').textContent={control:'Synthesised from ISP-Myanmar SoM 2026 and ST-04, ICG B188, Jamestown, BNI reporting. Township-level control shifts weekly.',moves:'Reported operations Jan–early Nov 2026: ISP-Myanmar ST-04, ICG, Burma Coup Resistance Notes, Myanmar Internet Project.',mines:'UNICEF Landmine/ERW Incidents Information, Jan–Mar 2026: 253 casualties nationally; Shan 49, Mandalay 46, Magway 41; other states not itemised in the factsheet.',idp:'Qualitative reading of OCHA, UNHCR and Health Cluster reporting on where displacement is concentrated in 2026; not a headcount.'}[layer]}
+ function showRegion(){const r=RG.find(x=>x.id===selRegion);const names=id=>({kio:'KIO / KIA',reg:'Regime',cn:'China',pdf:'PDFs',nug:'NUG',in:'India',tnla:'TNLA',mndaa:'MNDAA',cnf:'CNF',uwsa:'UWSA',th:'Thailand',knpp:'KNPP',aa:'Arakan Army',bd:'Bangladesh',knu:'KNU',asean:'ASEAN',cdm:'CDM'})[id]||id;
+  $('#region').innerHTML=`<div class="eyebrow">State / region</div><h3>${r.n}</h3><div class="st" style="color:${STC[r.st]}">${STN[r.st]}</div><p>${r.s}</p><div class="facts">${r.facts.map(([k,v])=>`<b>${k}</b><span>${v}</span>`).join('')}</div><div class="eyebrow">2026 moves</div><div class="moves">${r.moves.map(([w,t])=>`<div><i style="--c:${w==='r'?'var(--s-res)':'var(--s-junta)'}"></i><span>${t}</span></div>`).join('')}</div><div class="eyebrow">Actors here</div><div class="achips">${r.actors.map(a=>`<button data-actor="${a}">${names(a)}</button>`).join('')}</div><div class="q">For the room: ${r.q}</div>`;
+  $$('#region [data-actor]').forEach(b=>b.onclick=()=>{go('actors');window.dispatchEvent(new CustomEvent('selActor',{detail:b.dataset.actor}))})}
+ $$('#layers .chip').forEach(b=>b.onclick=()=>{layer=b.dataset.layer;$$('#layers .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ draw();showRegion();
 })();
-
-/* ---------- timeline ---------- */
-const CATS={mil:{n:'Military',c:'var(--s-crit)'},pol:{n:'Political',c:'var(--s-res)'},hum:{n:'Humanitarian',c:'var(--s-hum)'},intl:{n:'International',c:'var(--s-junta)'}};
-const PH=[['2021-02-01','2021-09-01','Uprising & CDM'],['2021-09-01','2023-10-27','Armed turn & attrition'],['2023-10-27','2025-01-01','Breakthrough: Op. 1027'],['2025-01-01','2025-12-28','China’s hand, the quake'],['2025-12-28','2026-04-11','Staged election'],['2026-04-11','2026-12-31','Consolidation']];
-const EV=[
-{d:'2021-02-01',t:'The coup',k:'pol',s:'The military detains the elected government and forms the State Administration Council. Mass protests and the Civil Disobedience Movement follow within days.',w:'Set the movement’s founding assumption: that mass non-cooperation could make the country ungovernable.'},
-{d:'2021-04-16',t:'National Unity Government formed',k:'pol',s:'Ousted lawmakers and ethnic representatives announce a parallel government. The People’s Defence Force follows on 5 May.',w:'Created a single address for the world, and a permanent argument about whether it speaks for the whole resistance.'},
-{d:'2021-09-07',t:'People’s defensive war declared',k:'mil',s:'The NUG calls for nationwide armed resistance; PDF units multiply across Sagaing, Magway and the borderlands.',w:'Turned a civic uprising into a war of attrition the regime was built to fight.'},
-{d:'2021-12-24',t:'Mo So massacre',k:'mil',s:'More than 35 civilians, including aid workers, killed and burned in Kayah State.',w:'Established the regime’s pattern of collective punishment and the humanitarian sector’s exposure.'},
-{d:'2022-07-23',t:'First executions in decades',k:'pol',s:'The regime executes four political prisoners, including Zayar Thaw and Ko Jimmy.',w:'Closed the door on negotiated de-escalation in the movement’s eyes.'},
-{d:'2023-10-27',t:'Operation 1027',k:'mil',s:'The Three Brotherhood Alliance launches its northern Shan offensive. Laukkai falls in January 2024; the Arakan Army reopens its front in November 2023.',w:'Proved the military could lose territory at scale, and that EAOs, not PDFs, would decide where.'},
-{d:'2024-02-10',t:'Conscription law activated',k:'pol',s:'The regime enforces the 2010 conscription law. Progressive Voice later documents around 135,000 conscripted with heavy losses and desertions.',w:'Bought the regime bodies at the price of a generation’s exodus and a new stream of defections.'},
-{d:'2024-08-03',t:'Lashio falls',k:'mil',s:'The MNDAA captures the North-Eastern Command headquarters, the first regional command lost since the coup.',w:'The high-water mark of the northern offensive, and the moment Beijing decided it had gone far enough.'},
-{d:'2024-12-20',t:'Arakan Army takes Ann',k:'mil',s:'Western Command falls. By 2026 the AA holds 14 of Rakhine’s 17 townships.',w:'Produced the country’s first near-complete ethnic state outside regime control.'},
-{d:'2025-02-01',t:'US aid cuts',k:'intl',s:'23 of 26 USAID awards cancelled; $259M of 2025 aid withdrawn. The US had provided 26% of all grant aid to Myanmar.',w:'Removed the largest single funder of civil society, media and cross-border aid in one quarter.'},
-{d:'2025-03-28',t:'Sagaing earthquake',k:'hum',s:'A magnitude 7.7 quake kills roughly 3,800 people and devastates Mandalay and Sagaing. Both sides announce pauses; airstrikes continue within days.',w:'Showed the regime could absorb foreign relief without conceding access, and gave it a diplomatic opening.'},
-{d:'2025-04-22',t:'Lashio handed back',k:'intl',s:'Under Chinese pressure the MNDAA returns Lashio to the military.',w:'Made explicit that the northern alliance’s gains are held on Beijing’s terms.'},
-{d:'2025-07-31',t:'SAC dissolved, election announced',k:'pol',s:'Power passes to the National Defence and Security Council as the regime prepares a staged election.',w:'Began the conversion of a junta into a nominally civilian administration.'},
-{d:'2025-12-28',t:'Phased election begins',k:'pol',s:'Three rounds run to 25 January 2026. Turnout is 54% where voting happens; large areas cannot vote at all.',w:'Created a legitimacy claim that neighbours, not citizens, would judge.'},
-{d:'2026-01-31',t:'USDP declared winner',k:'pol',s:'The military-backed party takes 339 of 420 contested seats.',w:'Over 86% of parliament military-aligned: a constitution rewritten by arithmetic rather than amendment.'},
-{d:'2026-03-01',t:'SCEF alliance formed',k:'pol',s:'The Steering Council for the Emergence of a Federal Democratic Union brings NUG, CRPH, KIO, KNU, CNF and KNPP under one political roof; it has engaged 14 more groups including the AA.',w:'The resistance’s first serious attempt at a joint political address, five years in.'},
-{d:'2026-03-16',t:'Parliament convenes',k:'pol',s:'The first sitting since the coup, dominated by USDP and military appointees.',w:'Gave ASEAN and Beijing an institution to deal with.'},
-{d:'2026-04-03',t:'Coup leader elected president',k:'pol',s:'Min Aung Hlaing takes office on 11 April with a cabinet carried over from the junta. ICG calls it consolidation, not transition.',w:'Removed the fiction of a transitional junta; the coup is now the state.'},
-{d:'2026-05-15',t:'Attacks on civilians peak',k:'mil',s:'ACLED records the highest level of direct attacks on civilians since February 2024; 450+ killed in mass killings in the first half of the year.',w:'Disproved the hope that an elected face would moderate the campaign in Anyar.'},
-{d:'2026-06-20',t:'Khampat retaken',k:'mil',s:'The military recovers the India border trade hub, its eighth town of the year. It has now recovered 22 of 101 towns lost.',w:'Signalled a strategy of retaking trade corridors and investment zones rather than the whole map.'},
-{d:'2026-07-13',t:'Humanitarian plan 43% funded',k:'hum',s:'$382M of $890M received. 16.2M people in need, 4M displaced, 1.6M reached in the first quarter.',w:'The response now reaches a third of its own target; access, not money alone, is the constraint.'},
-{d:'2026-09-18',t:'Kachin and Arakan counter-offensives',k:'mil',s:'KIA cuts Irrawaddy supply lines near Bhamo and seizes a border base; the AA repels an offensive around Sittwe. The regime’s 2026 campaign yields little new ground.',w:'The stalemate holds in both directions: the regime cannot retake the periphery, the resistance cannot take the centre.'}
-];
-let tlOn=new Set(Object.keys(CATS)), tlSel=EV.length-1;
-const fl=$('#tl-filters');Object.entries(CATS).forEach(([k,c])=>{const b=document.createElement('button');b.className='chip';b.style.setProperty('--c',c.c);b.setAttribute('aria-pressed','true');b.innerHTML=`<i></i>${c.n}`;b.onclick=()=>{tlOn.has(k)?tlOn.delete(k):tlOn.add(k);if(!tlOn.size)tlOn.add(k);b.setAttribute('aria-pressed',tlOn.has(k));drawTL()};fl.append(b)});
-function fmt(d){return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
-function drawTL(){
- const svg=$('#tl');svg.innerHTML='';const W=1100,L=30,R=30,Y=130;const t0=new Date('2021-01-01'),t1=new Date('2026-12-31');const x=d=>L+(new Date(d)-t0)/(t1-t0)*(W-L-R);
- PH.forEach(([a,b,n],i)=>{const x1=x(a),x2=x(b);svg.append(el('rect',{x:x1,y:Y+42,width:x2-x1-2,height:22,rx:3,fill:i%2?'var(--surface-2)':'var(--accent-soft)'}));svg.append(el('text',{x:x1+6,y:Y+57,class:'ph'},n))});
- svg.append(el('line',{x1:L,x2:W-R,y1:Y,y2:Y,class:'axis','stroke-width':'2'}));
- for(let yr=2021;yr<=2026;yr++){const xx=x(yr+'-01-01');svg.append(el('line',{x1:xx,x2:xx,y1:Y-10,y2:Y+10,class:'axis'}));svg.append(el('text',{x:xx+6,y:Y+32,class:'yr'},yr))}
- const vis=EV.map((e,i)=>({e,i})).filter(o=>tlOn.has(o.e.k));
- let lastX=-99,lift=0;
- vis.forEach(({e,i})=>{const xx=x(e.d);lift=(xx-lastX<22)?lift+1:0;lastX=xx;const yy=Y-20-lift*22;const sel=i===tlSel;
-  svg.append(el('line',{x1:xx,x2:xx,y1:yy,y2:Y,stroke:CATS[e.k].c,opacity:'.5'}));
-  const c=el('circle',{cx:xx,cy:yy,r:sel?9:7,fill:CATS[e.k].c,class:'ev'+(sel?' sel':'')});c.addEventListener('click',()=>{tlSel=i;drawTL()});
-  c.addEventListener('mousemove',ev=>showTip(ev,`<b>${fmt(e.d)}</b><br>${e.t}`));c.addEventListener('mouseleave',hideTip);svg.append(c)});
- const s=EV[tlSel];$('#ev-card').innerHTML=`<div class="date">${fmt(s.d)}</div><div><h3>${s.t}</h3><p>${s.s}</p><div class="why">Why it mattered for strategy: ${s.w}</div></div>`;
- $('#ev-list').innerHTML=vis.map(({e,i})=>`<div class="ev-item${i===tlSel?' sel':''}" data-i="${i}" style="--c:${CATS[e.k].c}"><i></i><div><span class="d">${fmt(e.d)}</span>${e.t}</div></div>`).join('');
- $$('#ev-list .ev-item').forEach(n=>n.onclick=()=>{tlSel=+n.dataset.i;drawTL()});
-}
-drawTL();
 
 /* ---------- actors ---------- */
 const AC=[
@@ -745,16 +1073,16 @@ const AC=[
 {id:'tnla',n:'TNLA',g:'eao',r:'Ta’ang, northern Shan',s:'Under a China-brokered ceasefire since 2025. Northern Shan is where Chinese pressure has most changed the map.',q:'Ceasefire as breathing space, or as exit?'},
 {id:'mndaa',n:'MNDAA',g:'eao',r:'Kokang',s:'Took Lashio in August 2024, returned it in April 2025 under Chinese pressure; ceasefire since.',q:'Client, ally, or cautionary tale?'},
 {id:'uwsa',n:'UWSA',g:'eao',r:'Wa',s:'The largest armed force outside the military, neutral by policy; pressured by Beijing to curtail weapons sales to the resistance.',q:'What would move the Wa?'},
+{id:'reg',n:'Regime / USDP govt',g:'reg',r:'State power',s:'Min Aung Hlaing became president in April 2026 with a cabinet carried over from the junta and USDP figures in marginal portfolios. Stabilised front lines with conscription, Chinese hardware and airpower; retook 22 of 101 lost towns, prioritising trade corridors and investment zones. Gas revenue over $1B a year.',q:'Does it need to win, or only to outlast?'},
 {id:'pnlo',n:'PNLO / PNLA',g:'eao',r:'Pa-O, southern Shan',s:'Quit the Nationwide Ceasefire Agreement in January 2024 after clashes broke out, pledging to help replace the junta with a federal system; took Hsihseng briefly with Karenni allies before a junta–PNO counteroffensive. Met SCEF in July 2026; fighting in the Pa-O zone continues into 2026.',q:'What does the Pa-O zone look like with two Pa-O armies?'},
 {id:'nmspad',n:'NMSP-AD',g:'eao',r:'Mon, breakaway party',s:'Split from the NMSP in February 2024 when the mother party held to its ceasefire, joining the Spring Revolution to fight the SAC and build a federal state. Absorbed an MNLA battalion in October 2024, fields the Ramanya Joint Column with other Mon forces, and met SCEF in July 2026.',q:'Can it become the unified Mon army it says it wants?'},
 {id:'sra',n:'SRA',g:'res',r:'Spring Revolution Alliance',s:'A roughly 20-member alliance of younger-generation resistance forces formed in late 2025, including the KNDF, the Bamar People’s Liberation Army and the Chin Brotherhood. Consulted by SCEF in July 2026 but not yet a member; it argues the revolution’s fighting formations deserve their own seat.',q:'A second centre of gravity, or a bridge to one?'},
-{id:'reg',n:'Regime / USDP govt',g:'reg',r:'State power',s:'Min Aung Hlaing became president in April 2026 with a cabinet carried over from the junta and USDP figures in marginal portfolios. Stabilised front lines with conscription, Chinese hardware and airpower; retook 22 of 101 lost towns, prioritising trade corridors and investment zones. Gas revenue over $1B a year.',q:'Does it need to win, or only to outlast?'},
 {id:'cn',n:'China',g:'ext',r:'Decisive external actor',s:'Supplies fighters, drones and counter-drone systems; brokered MNDAA and TNLA ceasefires; forced Lashio’s return; leaned on the UWSA. Its mediation role is the hinge of ISP’s intervention scenario.',q:'What does Beijing want that the resistance could offer?'},
-{id:'asean',n:'ASEAN',g:'ext',r:'Regional bloc',s:'The Five-Point Consensus remains unfulfilled. Malaysia has floated hosting the regime leader to move Rohingya repatriation (scaled back from 5,000 to 1,500 people).',q:'Engagement with the new administration, on whose terms?'},
+{id:'asean',n:'ASEAN',g:'ext',r:'Regional bloc',s:'The Five-Point Consensus remains unfulfilled. Thailand leads the push to re-engage, and Malaysia gave the president a state welcome on 8 Oct 2026; Manila and Jakarta remain hesitant. The 49th summit in Manila, 10–12 Nov, decides whether the president gets a seat.',q:'Engagement with the new administration, on whose terms?'},
 {id:'th',n:'Thailand',g:'ext',r:'Neighbour and host',s:'Hosts 136,500 registered refugees and much of the exiled movement; cross-border aid, trade and the southern gas pipelines run through it. Its posture decides what the resistance can sustain.',q:'What does Bangkok need to keep the door open?'},
 {id:'in',n:'India',g:'ext',r:'Northeast neighbour',s:'87,500 refugees in Mizoram and Manipur; Kaladan and Khampat trade interests; talks with the AA on the Rakhine coast.',q:'Security partner of the regime, or of whoever holds the border?'},
 {id:'bd',n:'Bangladesh',g:'ext',r:'Rohingya host',s:'1.2 million refugees, 150,000 new arrivals in 18 months, rations cut by donor withdrawal. Talks with both the regime and the AA about return.',q:'Who can guarantee a return to a state that does not control Rakhine?'},
-{id:'west',n:'US / EU / Japan',g:'ext',r:'Sanctions, aid, recognition',s:'US cuts of $1.1B over four years from 2025 hit humanitarian, media and democracy work; the US has designated Myanmar a major drug and scam-centre host. Japan negotiated vocational access for NUG-documented citizens; the EU and UK sustain sanctions.',q:'Is the West still a variable, or a constant?'}
+{id:'west',n:'US / EU / Japan',g:'ext',r:'Sanctions, aid, recognition',s:'Washington has turned: a secret visit to Naypyitaw (Sep 2026), talks in Tokyo (Oct), a sanctions delisting (9 Oct) and a November strategy calling engagement unavoidable, with rare earths in view. Earlier US cuts of $1.1B hit humanitarian, media and democracy work. Japan negotiated vocational access for NUG-documented citizens; the EU and UK sustain sanctions.',q:'If Washington engages, what does the resistance ask for in return?'}
 ];
 const AL=[['scef','nug'],['scef','crph'],['scef','kio'],['scef','knu'],['scef','cnf'],['scef','knpp'],['nug','pdf'],['nug','cdm'],['scef','aa','eng'],['aa','kio'],['cn','reg'],['cn','tnla','cf'],['cn','mndaa','cf'],['cn','uwsa','cf'],['th','nug'],['west','nug'],['asean','reg'],['in','aa','eng'],['bd','aa','eng'],['bd','reg','eng'],['in','reg'],['reg','aa','war'],['reg','kio','war'],['scef','pnlo','eng'],['scef','nmspad','eng'],['scef','sra','eng'],['reg','pnlo','war'],['reg','nmspad','war'],['reg','pdf','war'],['reg','knu','war']];
 const GC={res:'var(--s-res)',eao:'var(--s-hum)',reg:'var(--s-junta)',ext:'var(--ink-3)'};
@@ -773,6 +1101,7 @@ const GC={res:'var(--s-res)',eao:'var(--s-hum)',reg:'var(--s-junta)',ext:'var(--
   const a=AC.find(x=>x.id===id);const rels=AL.filter(l=>l[0]===id||l[1]===id).map(l=>{const o=AC.find(x=>x.id===(l[0]===id?l[1]:l[0]));return `<b>${o.n}</b> <span style="color:var(--ink-3)">· ${REL[l[2]]}</span>`}).join('<br>');
   $('#actor-detail').innerHTML=`<div class="eyebrow" style="color:${GC[a.g]}">${{res:'Emerged after the Spring Revolution',eao:'Ethnic armed organisation',reg:'Regime',ext:'External actor'}[a.g]}</div><h3>${a.n}</h3><div class="role">${a.r}</div><p>${a.s}</p><div class="rel">${rels||'No mapped links.'}</div><div class="q"><b>Question for the room</b>${a.q}</div><div class="src" style="margin-top:14px">ICG B188 · ISP-Myanmar · Irrawaddy · UNHCR · Burma Coup Resistance Notes, Sep 2026</div>`}
  selA('scef');
+ window.addEventListener('selActor',e=>{if(AC.find(a=>a.id===e.detail))selA(e.detail)});
 })();
 
 /* ---------- tensions ---------- */
@@ -780,7 +1109,7 @@ const POL=[
 {id:'arm',a:'Armed pressure first',b:'Political settlement first',pa:'Only battlefield cost has moved the regime; territorial gains created governance space.',pb:'Stalemate and ammunition depletion argue that victory will not be military; China will broker regardless.',ca:'Civilian exposure; conscription cycles; donor fatigue.',cb:'Legitimising an unelected president; ceasefires that freeze fragmentation.',ev:'Evidence on this page: 22 of 101 towns retaken; airstrike deaths up 52% in 2025; ISP calls it a strategic stalemate.'},
 {id:'unity',a:'Unity of command',b:'Autonomy of fronts',pa:'SCEF and coordinated operations show what alignment can do; donors and states want one address.',pb:'The AA, KIO and local PDFs succeeded precisely because they were not waiting for the centre.',ca:'Slow, bureaucratic, contested legitimacy.',cb:'Warlordism; incompatible deals; no political alternative to offer.',ev:'Evidence: SCEF formed only in March 2026; the AA holds 14 of 17 townships outside it; ISP: "nearly half the country" under warlordism.'},
 {id:'fed',a:'Federal architecture now',b:'Federal architecture later',pa:'Interim arrangements are hardening into facts on the ground; design them before they set.',pb:'Constitution-writing splits the coalition while the regime consolidates.',ca:'Time and talent pulled from the fight; unresolved vetoes.',cb:'Liberated areas govern in mutually incompatible ways.',ev:'Evidence: Karenni IEC, two Chin frameworks, the Arakan People’s Authority and NUG townships already run parallel systems.'},
-{id:'intl',a:'Work with China’s mediation',b:'Resist China’s mediation',pa:'Beijing decides what the northern map looks like; engagement is the only route to influence it.',pb:'Its ceasefires have only ever served the regime’s survival.',ca:'Legitimising regime-friendly settlements.',cb:'Exclusion from the only table that matters.',ev:'Evidence: Lashio returned Apr 2025; MNDAA and TNLA ceasefires; Chinese aircraft and drones in 2026; ISP’s intervention scenario runs through Beijing.'},
+{id:'intl',a:'Work with China’s mediation',b:'Resist China’s mediation',pa:'Beijing decides what the northern map looks like; engagement is the only route to influence it.',pb:'Its ceasefires have only ever served the regime’s survival.',ca:'Legitimising regime-friendly settlements.',cb:'Exclusion from the only table that matters.',ev:'Evidence: Lashio returned Apr 2025; MNDAA and TNLA ceasefires; Chinese aircraft and drones in 2026; ISP’s intervention scenario runs through Beijing. New: the US now also courts the regime, partly over rare earths.'},
 {id:'hum',a:'Aid through resistance structures',b:'Aid through neutral channels',pa:'Resistance administrations reach people the UN cannot; at 43% funding every dollar must go where access exists.',pb:'Neutrality protects access and staff; politicised aid invites strikes on aid workers.',ca:'Donor rules; accountability gaps.',cb:'Regime gatekeeping of a plan that reaches a third of its target.',ev:'Evidence: 1.6M of 4.9M reached by March; 4M displaced; US grants down 26% of the total pool.'}
 ];
 const polState=ls.get('sr-pol',{});
@@ -809,7 +1138,7 @@ SIGNS.forEach((s,i)=>$('#sg-'+i).addEventListener('change',e=>{sState[i]=e.targe
 
 /* ---------- calibration game ---------- */
 const CQ=[
-{id:'idp',q:'How many people are displaced inside Myanmar?',min:0,max:8,step:.1,unit:'M',ans:4.03,src:'UNHCR, Aug 2026',f:v=>v.toFixed(1)+'M'},
+{id:'idp',q:'How many people are displaced inside Myanmar?',min:0,max:8,step:.1,unit:'M',ans:4.05,src:'UN in Myanmar via UNHCR, 26 Oct 2026',f:v=>v.toFixed(1)+'M'},
 {id:'terr',q:'What share of national territory do EAOs and PDFs control?',min:0,max:100,step:1,unit:'%',ans:37.8,src:'ISP-Myanmar SoM 2026',f:v=>Math.round(v)+'%'},
 {id:'parl',q:'What share of the new parliament is military-aligned?',min:0,max:100,step:1,unit:'%',ans:86,src:'ICG, Jun 2026',f:v=>Math.round(v)+'%'},
 {id:'fund',q:'How much of the 2026 humanitarian plan is funded?',min:0,max:100,step:1,unit:'%',ans:43,src:'OCHA, Jul 2026',f:v=>Math.round(v)+'%'},
@@ -828,18 +1157,11 @@ function calReset(){
   Object.keys(cState).forEach(k=>delete cState[k]);ls.set('sr-cal',cState);
   CQ.forEach(c=>{const r=$('#cal-'+c.id);r.disabled=false;r.value=(c.min+c.max)/2;
     $('#cg-'+c.id).textContent=c.f(+r.value);$('#cr-'+c.id).innerHTML='';$('#cb-'+c.id).hidden=false});
-  $('#calscore').textContent='\u2014';
+  $('#calscore').textContent='—';
   $('#caltext').textContent='Calibration score appears after your first reveal. 100 means every guess was within 10% of the record.';
   calResetBtn();$('#cal').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('#cal-reset').onclick=calReset;calResetBtn();
-
-/* ---------- theme toggle ---------- */
-const THEMES=['auto','light','dark'],THLBL={auto:'\u25d0 Auto',light:'\u2600 Light',dark:'\u25cf Dark'};
-let theme=ls.get('sr-theme','auto');if(!THEMES.includes(theme))theme='auto';
-function applyTheme(){const r=document.documentElement;theme==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',theme);$('#theme-btn').textContent=THLBL[theme]}
-$('#theme-btn').onclick=()=>{theme=THEMES[(THEMES.indexOf(theme)+1)%THEMES.length];ls.set('sr-theme',theme);applyTheme()};
-applyTheme();
 
 /* ---------- recalibrate flips ---------- */
 const FL=[
@@ -848,6 +1170,7 @@ const FL=[
 {a:'Ethnic armed organisations and the Bamar-majority resistance will converge naturally around federalism.',b:'SCEF formed only in March 2026, and the most powerful group, the AA, sits outside it. Convergence has to be built, deal by deal.'},
 {a:'Territorial gains translate into political leverage.',b:'ISP: historic gains, but no political alternative to show for them. Land without an offer is not leverage.'},
 {a:'China would stay neutral or hedge.',b:'Beijing brokered ceasefires, forced the return of Lashio, restrained the UWSA and supplied aircraft and drones. It is the decisive external actor.'},
+{a:'Washington would hold the line on non-recognition.',b:'By November 2026 the US had met regime officials in Naypyitaw and Tokyo, delisted a sanctioned tycoon’s daughter and published a strategy calling engagement unavoidable, with rare earths on the table.'},
 {a:'Western support would grow as the atrocities became undeniable.',b:'2025 was the deadliest year for children since the coup, and the year the US withdrew 26% of the grant pool. The 2026 plan is 43% funded.'},
 {a:'The military could not replace its losses.',b:'Conscription has pulled in around 135,000 people despite 40% attrition. Undertrained and unwilling, but present on the line.'},
 {a:'Elections would be impossible to hold.',b:'They were held, badly and partially, and produced a parliament that is 86% military-aligned. Impossible turned out to mean illegitimate, which is a different problem.'},
@@ -859,6 +1182,83 @@ function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 function drawOwn(){ol.innerHTML=own.map(o=>`<div><span>${esc(o.a)}</span><span class="arr">→</span><span>${esc(o.b)}</span></div>`).join('')}
 $('#own-add').onclick=()=>{const a=$('#own-a').value.trim(),b=$('#own-b').value.trim();if(!a||!b)return;own.push({a,b});ls.set('sr-own',own);$('#own-a').value='';$('#own-b').value='';drawOwn()};
 drawOwn();
+
+/* ===== v2: source registry & drawer ===== */
+const SRC={
+ aapp:{n:'AAPP',full:'Assistance Association for Political Prisoners (Burma), Daily Briefing',d:'6 Nov 2026',c:'v',gives:'People killed, arrested, still detained, deaths in custody. Verified case by case; AAPP states the true totals are higher.',url:'https://aappb.org/daily-6-11-26/'},
+ ohchr:{n:'OHCHR',full:'UN Human Rights Office, Annual Update on the Human Rights Situation in Myanmar 2025',d:'Feb 2026',c:'v',gives:'2025 civilian deaths, children and women killed, airstrike deaths, attacks on schools, religious and health sites, conscription estimate, journalists.',url:'https://bangkok.ohchr.org/sites/default/files/documents/2026-02/ohchr_myanmar_annual_update_2025.pdf'},
+ ocha:{n:'OCHA',full:'UN OCHA, Myanmar Humanitarian Update No. 52',d:'13 Jul 2026',c:'v',gives:'People in need, targets, HNRP funding, people reached.',url:'https://www.unocha.org/publications/report/myanmar/myanmar-humanitarian-update-no-52-13-july-2026'},
+ unhcr:{n:'UNHCR',full:'UNHCR Operational Data Portal, Myanmar situation',d:'30 Sep / 26 Oct 2026',c:'v',gives:'Internally displaced people; refugees and asylum seekers by host country.',url:'https://data.unhcr.org/en/situations/myanmar'},
+ acled:{n:'ACLED',full:'ACLED, State repression increases under the Myanmar military’s new leadership',d:'27 Jul 2026',c:'r',gives:'Mass-killing deaths H1 2026, detention-site airstrikes, online detentions, homes burned, total conflict-death estimate.',url:'https://acleddata.com/report/state-repression-increases-under-myanmar-militarys-new-leadership'},
+ isp:{n:'ISP',full:'ISP-Myanmar, The State of Myanmar: Annual Strategic Review and Foresight 2025–2026; Strategic Tracker ST-04',d:'2026',c:'e',gives:'Territory share, towns lost and retaken, economic contraction, household survey, three 2026 scenarios.',url:'https://ispmyanmar.com/som2026/'},
+ icg:{n:'ICG',full:'International Crisis Group, Briefing 188: Myanmar’s New Administration — Military Consolidation, Not Transition',d:'3 Jun 2026',c:'e',gives:'Election results, cabinet, front-line assessment, China’s role, ceasefires, turnout.',url:'https://www.crisisgroup.org/brf/asia-pacific/myanmar-china/b188-myanmars-new-administration-military-consolidation-not-transition'},
+ wb:{n:'World Bank',full:'World Bank, Macro Poverty Outlook: Myanmar',d:'Apr 2026',c:'e',gives:'GDP by fiscal year, poverty headcount, inflation, kyat.',url:'https://thedocs.worldbank.org/en/doc/c6aceb75bed03729ef4ff9404dd7f125-0500012021/related/mpo-mmr.pdf'},
+ wfp:{n:'WFP',full:'World Food Programme, Myanmar faces rising displacement and unacceptable hunger levels in 2026',d:'11 Dec 2025',c:'e',gives:'Acute food insecurity, emergency caseload, malnutrition, WFP reach and funding.',url:'https://www.wfp.org/news/wfp-warns-myanmar-faces-rising-displacement-and-unacceptable-hunger-levels-2026'},
+ unicef:{n:'UNICEF',full:'UNICEF Myanmar Humanitarian Situation Report No. 1 (mid-year), Jan–Jun 2026',d:'Aug 2026',c:'v',gives:'Children in need, education support, landmine casualties H1 2026, appeal funding.',url:'https://myanmar.un.org/en/322720-unicef-myanmar-humanitarian-situation-report-no-1-mid-year-january-june-2026'},
+ 'unicef-mine':{n:'UNICEF',full:'UNICEF Myanmar, Landmine and Explosive Ordnance Incidents Information, Jan–Mar 2026',d:'Apr 2026',c:'v',gives:'Incidents and casualties by state, child share.',url:'https://www.unicef.org/myanmar/reports/myanmar-landmine-and-explosive-ordnance-incidents-information-january-march-2026'},
+ health:{n:'Health Cluster',full:'Myanmar Health Cluster Bulletin, July 2026 (WHO, Insecurity Insight)',d:'Jul 2026',c:'v',gives:'Attacks on health care, people reached, outbreaks, displacement in Magway.',url:'https://myanmar.un.org/en/320554-myanmar-health-cluster-bulletin-july-2026'},
+ hrw:{n:'HRW',full:'Human Rights Watch, Thailand: Aid Cuts Put Myanmar Refugees at Grave Risk',d:'11 Aug 2025',c:'r',gives:'Camp population, allowance levels, service closures.',url:'https://www.hrw.org/news/2025/08/11/thailand-aid-cuts-put-myanmar-refugees-at-grave-risk'},
+ rsf:{n:'RSF',full:'Reporters Without Borders, Myanmar country page and 2026 Index',d:'2026',c:'v',gives:'Press freedom rank, journalists detained.',url:'https://rsf.org/en/country/myanmar'},
+ mip:{n:'MIP',full:'Myanmar Internet Project, Digital Coup Quarterly Feb–Apr 2026',d:'May 2026',c:'r',gives:'Communication blackouts by township, surveillance systems, online arrests.',url:'https://www.myanmarinternet.info/post/quarterly_feb_apr_2026'},
+ hrm:{n:'HR Myanmar',full:'Human Rights Myanmar, America cuts $1.1 billion for Myanmar',d:'Mar 2025',c:'r',gives:'US aid cancellations, share of grant aid, sector breakdown.',url:'https://humanrightsmyanmar.org/america-cuts-1-1-billion-for-myanmar-abandoning-democracy-and-rights/'},
+ at:{n:'Asia Times',full:'Asia Times, Myanmar’s resource curse fueling its forever war (citing HRW, US Treasury)',d:'May 2026',c:'r',gives:'Gas revenue, resource control.',url:'https://asiatimes.com/2026/05/myanmars-resource-curse-fueling-its-forever-war/'},
+ irr:{n:'Irrawaddy',full:'The Irrawaddy, Myanmar’s Democratic Alliance Pushes to Unify Scattered Resistance',d:'28 Jul 2026',c:'r',gives:'SCEF membership and objectives; AA township count (Jamestown).',url:'https://www.irrawaddy.com/news/burma/myanmars-democratic-alliance-pushes-to-unify-scattered-resistance.html'},
+ bcrn:{n:'BCRN',full:'Burma Coup Resistance Notes, 19 Sep, 10 Oct, 31 Oct and 7 Nov 2026 (citing Progressive Voice on conscription)',d:'19 Sep 2026',c:'r',gives:'September operations, conscription losses, UN caucus chair, Japan agreement.',url:'https://burmacoupresistancenotes.substack.com/p/burma-coup-resistance-notes-september-860'},
+ ajz:{n:'Al Jazeera',full:'Al Jazeera: scam centres (23 Jun 2026); Thailand visit (6 Aug 2026); presidency (3 Apr 2026)',d:'2026',c:'r',gives:'People held in scam compounds; Thai re-engagement; presidency.',url:'https://www.aljazeera.com/news/2026/6/23/more-than-5300-people-still-held-in-myanmar-scam-centres-rights-group'},
+ asean:{n:'GMA / Mizzima',full:'GMA News (ASEAN Cebu summit, May 2026); Mizzima (UN diplomatic list, Apr 2026; amnesties)',d:'2026',c:'r',gives:'ASEAN exclusion, UN non-recognition, amnesty figures.',url:'https://www.gmanetwork.com/news/topstories/nation/986683/leaders-myanmar-president-asean-summit-cebu/story/'},
+ rfa:{n:'RFA',full:'Radio Free Asia, Strategy outline signals U.S. is open to engagement with Myanmar military government',d:'4 Nov 2026',c:'r',gives:'US Integrated Country Strategy goals, September and October talks.',url:'https://www.rfa.org/english/myanmar/2026/11/04/myanmar-washington-strategy-strategy-rare-earth-burma/'},
+ dvb:{n:'DVB',full:'DVB (AP), Myanmar to hold by-elections in April, including in areas where fighting persists',d:'6 Nov 2026',c:'r',gives:'By-election date, constituency count and breakdown.',url:'https://english.dvb.no/myanmar-to-hold-by-elections-in-april-including-in-areas-where-fighting-persists/'},
+ ispmap:{n:'ISP map brief',full:'ISP-Myanmar, Nine Percent of Lost Territories Recaptured by the MAF',d:'5 Aug 2026',c:'e',gives:'Towns retaken (22 of 101) and share of lost territory recovered (8.86%).',url:'https://ispmyanmar.com/2026mp022/'},
+ wiki:{n:'Wikipedia',full:'Myanmar civil war (2021–present); Airstrikes in the Myanmar civil war (BMC and RFA tallies)',d:'2026',c:'r',gives:'Milestone dates; aerial-attack counts; ACLED total-deaths range.',url:'https://en.wikipedia.org/wiki/Myanmar_civil_war_(2021%E2%80%93present)'}
+};
+const CONF={v:'Verified case data',r:'Reported / compiled',e:'Analytical estimate'};
+const drawer=$('#drawer'),scrim=$('#scrim');
+function openSrc(id){const s=SRC[id];const list=Object.entries(SRC).map(([k,v])=>`<div class="srow" data-src="${k}"><span class="k">${v.n}</span><span>${v.full.split(',')[0]} · ${v.d}</span></div>`).join('');
+ drawer.innerHTML=`<button class="btn close" id="dclose">Close</button><div class="eyebrow">Source</div>`+(s?`<h2>${s.n}</h2><div class="pub">${s.full}</div><span class="conf ${s.c}">${CONF[s.c]}</span><div class="meta"><b>Dated</b><span>${s.d}</span><b>Provides</b><span>${s.gives}</span><b>Link</b><span><a href="${s.url}" target="_blank" rel="noopener">Open source</a></span></div>`:`<h2>All sources</h2><div class="pub">${Object.keys(SRC).length} sources behind this dashboard. Tap any figure's source tag to see what it provides and how firm it is.</div>`)+`<div class="all"><h3>All sources</h3>${list}</div>`;
+ drawer.classList.add('open');scrim.classList.add('on');$('#dclose').onclick=closeSrc;$$('#drawer .srow').forEach(r=>r.onclick=()=>openSrc(r.dataset.src));}
+function closeSrc(){drawer.classList.remove('open');scrim.classList.remove('on')}
+scrim.onclick=closeSrc;
+document.addEventListener('click',e=>{const p=e.target.closest('[data-src]');if(p&&!drawer.contains(p))openSrc(p.dataset.src)});
+$('#u-sources').onclick=()=>openSrc(null);
+
+/* ===== v2: facilitator layer ===== */
+const FAC={
+ pulse:['Opening · 15 min','Silent reading, then each participant names the one number that surprised them most and why. Collect on the wall as the first "recalibration" data point. Do not debate yet.'],
+ timeline:['Timeline wall · 40 min','Project this; participants add a card at the moment their own assumptions changed. Then ask: which of the 22 points would you remove, and which is missing? Filter by category to test whether the room reads the war as military or political.'],
+ ground:['Data walk · 25 min','One tile per small group. Each group reads its region’s question aloud and gives a 90-second answer. Close with the "towns changing hands" chart: what does a rising pace of recapture mean for the next twelve months?'],
+ people:['Empty chair · 20 min','Reserve a chair for constituencies not in the room (IDPs, camp residents, mine survivors, scam-compound detainees). Each of the three questions is answered as if by them. Note who in the room could not answer.'],
+ actors:['Steelmanning rotation · 45 min','Assign each table an actor other than their own. Using the node’s notes and question, present that actor’s strategic logic as persuasively as possible before any critique. Use the legitimacy ledger to check claims about recognition.'],
+ means:['TRIZ · 30 min','Ask: how could we guarantee the revolution fails by 2028? List the surest ways, then mark which are already happening. The conscription and money panels usually surface the uncomfortable ones.'],
+ tensions:['Spectrum lines · 30 min','Read each polarity aloud; participants stand along a line on the floor, then explain their spot. Use the evidence line under each slider to keep it grounded. Record the room’s shape before discussion, then again after.'],
+ scenarios:['Signposts & backcasting · 40 min','Tick signposts by consensus and watch the scores move. Then take the three horizons: what must be composted, what is in transition, what to protect. End with 15% solutions: what each person can do without new money or permission.'],
+ recalibrate:['Calibration & audit · 30 min','Run the six guesses individually before revealing. Share scores, not answers, then flip the assumption cards in pairs. Close with letters to 2028: what should the next recalibration workshop be reviewing?']
+};
+Object.entries(FAC).forEach(([k,[t,s]])=>{const n=$(`[data-fac="${k}"]`);if(n)n.innerHTML=`<b>Facilitator note<span class="t">${t}</span></b>${s}`});
+const facBtn=$('#u-fac');
+function setFac(on){document.body.classList.toggle('facil',on);facBtn.setAttribute('aria-pressed',on);ls.set('sr-fac',on)}
+facBtn.onclick=()=>setFac(!document.body.classList.contains('facil'));setFac(!!ls.get('sr-fac',false));
+
+/* ===== v2: room mode ===== */
+const roomBtn=$('#u-room');
+function setRoom(on){document.body.classList.toggle('room',on);roomBtn.setAttribute('aria-pressed',on);ls.set('sr-room',on)}
+roomBtn.onclick=()=>setRoom(!document.body.classList.contains('room'));setRoom(!!ls.get('sr-room',false));
+
+/* ===== v2: theme toggle ===== */
+const themeBtn=$('#u-theme');const order=['system','dark','light'];
+function applyTheme(t){if(t==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);themeBtn.querySelector('span').textContent='Theme: '+t;ls.set('sr-theme',t)}
+themeBtn.onclick=()=>{const cur=ls.get('sr-theme','system');applyTheme(order[(order.indexOf(cur)+1)%3])};applyTheme(ls.get('sr-theme','system'));
+
+/* ===== v2: keyboard ===== */
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const i=TABS.indexOf(document.querySelector('.tab[aria-selected="true"]')?.dataset.tab);
+ if(/^[1-9]$/.test(e.key)&&TABS[+e.key-1])go(TABS[+e.key-1]);
+ else if(e.key==='ArrowRight'&&i<TABS.length-1)go(TABS[i+1]);
+ else if(e.key==='ArrowLeft'&&i>0)go(TABS[i-1]);
+ else if(e.key==='Escape'){closeSrc();if(document.body.classList.contains('room'))setRoom(false)}
+ else if(e.key.toLowerCase()==='f')setFac(!document.body.classList.contains('facil'));
+ else if(e.key.toLowerCase()==='r')setRoom(!document.body.classList.contains('room'))});
+
 })();
 </script>
+
+
 </body></html>
