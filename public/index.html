@@ -467,7 +467,7 @@ html[lang="my"] .carto .t text{font-size:10px}
     <div class="daycount">
       <div class="lab">Day of the revolution</div>
       <div class="big num" id="daynum">—</div>
-      <div class="asof">Figures as of <b>4 Dec 2026</b></div>
+      <div class="asof">Figures as of <b class="fig" data-fig="asof">4 Dec 2026</b></div>
     </div>
   </header>
   <div class="ticker" id="ticker"><span class="dot"></span><q id="tq"></q><span class="who" id="tw"></span></div>
@@ -488,10 +488,10 @@ html[lang="my"] .carto .t text{font-size:10px}
   <section class="panel" id="p-pulse" role="tabpanel">
     <div class="fac" data-fac="pulse"></div>
     <div class="grid g6">
-      <div class="card tile c-crit"><div class="label">Killed since the coup <button class="pill crit" data-src="aapp">AAPP</button></div><div class="value num">8,807</div><div class="note">Verified. AAPP says the true number is far higher; ACLED counts 89–96k dead on all sides.</div></div>
-      <div class="card tile c-crit"><div class="label">Still detained <button class="pill crit" data-src="aapp">AAPP</button></div><div class="value num">22,963</div><div class="note">Of 32,450 arrested: 15,242 confirmed, 7,721 pending verification. 2,237 died in custody by end-2025.</div></div>
-      <div class="card tile c-hum"><div class="label">Displaced inside Myanmar <button class="pill" data-src="unhcr">UNHCR</button></div><div class="value num">4.06<small>M</small></div><div class="note">16 Nov 2026. Up from 3.8M in OCHA's mid-year planning figure.</div></div>
-      <div class="card tile c-hum"><div class="label">Refugees abroad <button class="pill" data-src="unhcr">UNHCR</button></div><div class="value num">1.64<small>M</small></div><div class="note">1,642,400 at 31 Oct; 74% in Bangladesh. 16.2M people in need at home.</div></div>
+      <div class="card tile c-crit"><div class="label">Killed since the coup <button class="pill crit" data-src="aapp">AAPP</button></div><div class="value num" data-fig="killed">8,807</div><div class="note">Verified. AAPP says the true number is far higher; ACLED counts 89–96k dead on all sides.</div></div>
+      <div class="card tile c-crit"><div class="label">Still detained <button class="pill crit" data-src="aapp">AAPP</button></div><div class="value num" data-fig="detained">22,963</div><div class="note fig" data-fig="detained-note">Of 32,450 arrested: 15,242 confirmed, 7,721 pending verification. 2,237 died in custody by end-2025.</div></div>
+      <div class="card tile c-hum"><div class="label">Displaced inside Myanmar <button class="pill" data-src="unhcr">UNHCR</button></div><div class="value num" data-fig="idp">4.06<small>M</small></div><div class="note fig" data-fig="idp-note">16 Nov 2026. Up from 3.8M in OCHA's mid-year planning figure.</div></div>
+      <div class="card tile c-hum"><div class="label">Refugees abroad <button class="pill" data-src="unhcr">UNHCR</button></div><div class="value num" data-fig="ref">1.64<small>M</small></div><div class="note fig" data-fig="ref-note">1,642,400 at 31 Oct; 74% in Bangladesh. 16.2M people in need at home.</div></div>
       <div class="card tile c-res"><div class="label">Territory held by resistance <button class="pill acc" data-src="isp">ISP</button></div><div class="value num">37.8<small>%</small></div><div class="note">Borderland-heavy. Of 101 towns lost, the military has retaken 22, about 9% of the lost area.</div></div>
       <div class="card tile c-junta"><div class="label">Parliament, military-aligned <button class="pill" data-src="icg">ICG</button></div><div class="value num">86<small>%</small></div><div class="note">USDP 339 of 420 contested seats plus the 25% appointed bloc.</div></div>
     </div>
@@ -506,7 +506,7 @@ html[lang="my"] .carto .t text{font-size:10px}
         <h3>Verified killings, cumulative</h3>
         <p class="sub">AAPP count of people killed by the military and allied groups. Hover for values.</p>
         <svg class="chart" id="killed-chart" viewBox="0 0 720 260" role="img" aria-label="Cumulative verified killings rising from zero in February 2021 to 8,807 in December 2026"></svg>
-        <div class="src">AAPP daily briefings. 31 Dec 2024 (6,087), 23 Sep 2026 (8,420) 6 Nov (8,658) and 4 Dec 2026 (8,807) confirmed; October 2026 alone: 103 verified, ~90 more being identified; earlier anniversary points approximate. 2025 alone: 1,514 verified, 3,220 reported (OHCHR).</div>
+        <div class="src">AAPP daily briefings; the latest point updates automatically. 31 Dec 2024 (6,087), 23 Sep 2026 (8,420) and 6 Nov 2026 (8,658) confirmed; October 2026 alone: 103 verified, ~90 more being identified; earlier anniversary points approximate. 2025 alone: 1,514 verified, 3,220 reported (OHCHR).</div>
       </div>
       <div class="card">
         <h3>The deadliest year for children</h3>
@@ -808,7 +808,7 @@ html[lang="my"] .carto .t text{font-size:10px}
   <footer class="foot">
     <h3>Sources</h3>
     <ul>
-      <li><a href="https://aappb.org/daily-4-12-26/">AAPP Daily Briefing, 4 Dec 2026</a> and <a href="https://aappb.org/%E2%81%A8october-2026-monthly-chronology/">October 2026 chronology</a> — killed, arrested, detained</li>
+      <li><a id="aapp-link" href="https://aappb.org/daily-4-12-26/">AAPP Daily Briefing, 4 Dec 2026</a> and <a href="https://aappb.org/%E2%81%A8october-2026-monthly-chronology/">October 2026 chronology</a> — killed, arrested, detained</li>
       <li><a href="https://news.un.org/en/story/2026/11/1168836">UN News, 19 Nov 2026</a> — ICJ genocide judgment; <a href="https://news.un.org/en/story/2026/12/1168915">UN News, 2 Dec 2026</a> — UNICEF on child deaths</li>
       <li><a href="https://www.amnesty.org/en/latest/news/2026/11/myanmar-wave-of-deadly-air-strikes-a-wake-up-call-on-ongoing-military-violence/">Amnesty International, 30 Nov 2026</a> — late-November airstrikes; <a href="https://english.dvb.no/ambassador-kyaw-moe-tun-retains-myanmars-seat-at-the-united-nations/">DVB, 3 Dec 2026</a> — UN credentials</li>
       <li><a href="https://myanmar-now.org/en/news/myanmars-min-aung-hlaing-remains-barred-from-asean-summit-despite-assuming-presidency/">Myanmar Now, 11 Nov 2026</a> and <a href="https://streamlinefeed.co.ke/news/asean-closes-manila-summit-with-myanmar-and-sea-code-unresolved">Streamline News, 18 Nov 2026</a> — ASEAN Manila summit; <a href="https://monnews.org/2026/11/25/aa-says-it-will-continue-offensive-to-capture-remaining-three-townships-in-rakhine/">IMNA, 25 Nov 2026</a> — AA on Sittwe and Kyaukphyu</li>
@@ -844,6 +844,7 @@ html[lang="my"] .carto .t text{font-size:10px}
 <div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-label="Sources"></aside>
 <div class="tip" id="tip"></div>
 
+<script id="live-figures" type="application/json">{"asof": "2026-12-04", "aapp_date": "2026-12-04", "aapp_url": "https://aappb.org/daily-4-12-26/", "killed": 8807, "arrested": 32450, "detained_confirmed": 15242, "detained_pending": 7721, "idp": 4057100, "idp_date": "2026-11-16", "refugees": 1642400, "refugees_date": "2026-10-31"}</script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -851,6 +852,27 @@ const tip=$('#tip');
 function showTip(e,html){tip.innerHTML=html;tip.style.left=e.clientX+'px';tip.style.top=(e.clientY-8)+'px';tip.classList.add('on')}
 function hideTip(){tip.classList.remove('on')}
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- live figures (updated daily by GitHub Actions) ---------- */
+const FIG=(()=>{try{return JSON.parse(document.getElementById('live-figures').textContent)}catch(e){return null}})()||{"asof": "2026-12-04", "aapp_date": "2026-12-04", "aapp_url": "https://aappb.org/daily-4-12-26/", "killed": 8807, "arrested": 32450, "detained_confirmed": 15242, "detained_pending": 7721, "idp": 4057100, "idp_date": "2026-11-16", "refugees": 1642400, "refugees_date": "2026-10-31"};
+const MON_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MON_MY=['ဇန်နဝါရီ','ဖေဖော်ဝါရီ','မတ်','ဧပြီ','မေ','ဇွန်','ဇူလိုင်','ဩဂုတ်','စက်တင်ဘာ','အောက်တိုဘာ','နိုဝင်ဘာ','ဒီဇင်ဘာ'];
+function fdate(iso,my,noYear){const [y,m,d]=iso.split('-').map(Number);const mo=(my?MON_MY:MON_EN)[m-1];return noYear?`${d} ${mo}`:`${d} ${mo} ${y}`}
+const nf=n=>Number(n).toLocaleString('en-US');
+function renderFigs(){
+ const my=document.documentElement.lang==='my';
+ const set=(k,html)=>{const e=document.querySelector(`[data-fig="${k}"]`);if(e)e.innerHTML=html};
+ set('asof',fdate(FIG.asof,my));
+ set('killed',nf(FIG.killed));
+ set('detained',nf(FIG.detained_confirmed+FIG.detained_pending));
+ set('detained-note',my?`ဖမ်းဆီးခံ ${nf(FIG.arrested)} အနက်: ${nf(FIG.detained_confirmed)} အတည်ပြု၊ ${nf(FIG.detained_pending)} စိစစ်ဆဲ။ 2025 ကုန်အထိ အချုပ်အတွင်း 2,237 ဦး သေဆုံး။`:`Of ${nf(FIG.arrested)} arrested: ${nf(FIG.detained_confirmed)} confirmed, ${nf(FIG.detained_pending)} pending verification. 2,237 died in custody by end-2025.`);
+ set('idp',(FIG.idp/1e6).toFixed(2)+'<small>M</small>');
+ set('idp-note',my?`${fdate(FIG.idp_date,true)}။ OCHA နှစ်လယ်စီမံကိန်းကိန်းဂဏန်း 3.8M မှ တိုးလာ။`:`${fdate(FIG.idp_date)}. Up from 3.8M in OCHA's mid-year planning figure.`);
+ set('ref',(FIG.refugees/1e6).toFixed(2)+'<small>M</small>');
+ set('ref-note',my?`${fdate(FIG.refugees_date,true,true)} တွင် ${nf(FIG.refugees)}၊ 74% ခန့် ဘင်္ဂလားဒေ့ရှ်တွင်။ ပြည်တွင်းတွင် 16.2M ဦး အကူအညီလို။`:`${nf(FIG.refugees)} at ${fdate(FIG.refugees_date,false,true)}; about 74% in Bangladesh. 16.2M people in need at home.`);
+ const a=document.getElementById('aapp-link');if(a){a.href=FIG.aapp_url;a.textContent='AAPP Daily Briefing, '+fdate(FIG.aapp_date)}
+}
+renderFigs();
 const NS='http://www.w3.org/2000/svg';
 const el=(t,a={},txt)=>{const n=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)n.setAttribute(k,a[k]);if(txt!=null)n.textContent=txt;return n};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -858,8 +880,8 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- day counter & daily rates ---------- */
 const coup=new Date('2021-02-01T00:00:00');const today=new Date();
 const days=Math.floor((today-coup)/864e5)+1;$('#daynum').textContent=days.toLocaleString();
-const dataDays=Math.floor((new Date('2026-12-04')-coup)/864e5)+1;
-const rates=[[8807/dataDays,'people killed (AAPP verified)'],[32450/dataDays,'people arrested'],[4057100/dataDays,'people newly displaced, net'],[125000/dataDays,'homes burned (ACLED)']];
+const dataDays=Math.floor((new Date(FIG.aapp_date)-coup)/864e5)+1;
+const rates=[[FIG.killed/dataDays,'people killed (AAPP verified)'],[FIG.arrested/dataDays,'people arrested'],[FIG.idp/dataDays,'people newly displaced, net'],[125000/dataDays,'homes burned (ACLED)']];
 $('#daily').innerHTML=rates.map(([v,l])=>`<div class="it"><b class="num">${v>=100?Math.round(v).toLocaleString():v.toFixed(1)}</b><span>${l}</span></div>`).join('');
 
 /* ---------- ticker ---------- */
@@ -891,22 +913,25 @@ const h=location.hash.replace('#','');go(TABS.includes(h)?h:(TABS.includes(ls.ge
 /* ---------- killed chart ---------- */
 (function(){
 const svg=$('#killed-chart');const W=720,H=260,L=56,R=20,T=20,B=36;
-const pts=[{d:'2021-02',v:0,n:'Coup, 1 Feb 2021'},{d:'2022-02',v:1500,a:1,n:'≈ one year on'},{d:'2023-02',v:3000,a:1,n:'≈ two years on'},{d:'2024-02',v:4500,a:1,n:'≈ three years on'},{d:'2024-12',v:6087,n:'31 Dec 2024'},{d:'2026-09',v:8420,n:'23 Sep 2026'},{d:'2026-11',v:8658,n:'6 Nov 2026'},{d:'2026-12',v:8807,n:'4 Dec 2026'}];
-const t0=new Date('2021-01-01'),t1=new Date('2026-12-31');
-const x=d=>L+(new Date(d+'-01')-t0)/(t1-t0)*(W-L-R), y=v=>T+(1-v/9000)*(H-T-B);
-[0,2000,4000,6000,8000].forEach(v=>{svg.append(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),class:'grid'}));svg.append(el('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},v.toLocaleString()))});
-for(let yr=2021;yr<=2026;yr++){const xx=x(yr+'-01');svg.append(el('text',{x:xx+4,y:H-12,class:'lbl'},yr))}
+const pts=[{d:'2021-02',v:0,n:'Coup, 1 Feb 2021'},{d:'2022-02',v:1500,a:1,n:'≈ one year on'},{d:'2023-02',v:3000,a:1,n:'≈ two years on'},{d:'2024-02',v:4500,a:1,n:'≈ three years on'},{d:'2024-12',v:6087,n:'31 Dec 2024'},{d:'2026-09',v:8420,n:'23 Sep 2026'},{d:'2026-11',v:8658,n:'6 Nov 2026'}];
+const live={d:FIG.aapp_date.slice(0,7),v:FIG.killed,n:fdate(FIG.aapp_date)};if(pts[pts.length-1].d===live.d)pts[pts.length-1]=live;else pts.push(live);
+const LAST=pts[pts.length-1];
+const endYr=Math.max(2026,+LAST.d.slice(0,4));const t0=new Date('2021-01-01'),t1=new Date(endYr+'-12-31');const YMAX=Math.max(9000,Math.ceil(LAST.v*1.08/1000)*1000);
+const x=d=>L+(new Date(d+'-01')-t0)/(t1-t0)*(W-L-R), y=v=>T+(1-v/YMAX)*(H-T-B);
+Array.from({length:Math.floor(YMAX/2000)+1},(_,i)=>i*2000).filter(v=>v<YMAX).forEach(v=>{svg.append(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),class:'grid'}));svg.append(el('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},v.toLocaleString()))});
+for(let yr=2021;yr<=endYr;yr++){const xx=x(yr+'-01');svg.append(el('text',{x:xx+4,y:H-12,class:'lbl'},yr))}
 // phase shading: Operation 1027 and earthquake markers
 [['2023-10','Op. 1027'],['2025-03','Earthquake'],['2026-01','Election']].forEach(([d,l])=>{svg.append(el('line',{x1:x(d),x2:x(d),y1:T,y2:y(0),stroke:'var(--axis)','stroke-dasharray':'3 4'}));svg.append(el('text',{x:x(d)+4,y:T+10},l))});
 svg.append(el('line',{x1:L,x2:W-R,y1:y(0),y2:y(0),class:'axis'}));
 const path=pts.map((p,i)=>(i?'L':'M')+x(p.d)+','+y(p.v)).join(' ');
-svg.append(el('path',{d:path+` L${x('2026-12')},${y(0)} L${x('2021-02')},${y(0)} Z`,fill:'var(--s-crit)',opacity:'.10'}));
+svg.append(el('path',{d:path+` L${x(LAST.d)},${y(0)} L${x('2021-02')},${y(0)} Z`,fill:'var(--s-crit)',opacity:'.10'}));
 svg.append(el('path',{d:path,fill:'none',stroke:'var(--s-crit)','stroke-width':'2','stroke-linejoin':'round'}));
 pts.forEach(p=>{const c=el('circle',{cx:x(p.d),cy:y(p.v),r:p.a?4:5,fill:p.a?'var(--surface)':'var(--s-crit)',stroke:'var(--s-crit)','stroke-width':'2'});
  const hit=el('circle',{cx:x(p.d),cy:y(p.v),r:16,fill:'transparent'});
  hit.addEventListener('mousemove',e=>showTip(e,`<b>${p.v.toLocaleString()}</b> killed<br>${p.n}${p.a?' (approx.)':''}`));hit.addEventListener('mouseleave',hideTip);
  svg.append(c,hit)});
-svg.append(el('text',{x:x('2026-12')-8,y:y(8807)-12,'text-anchor':'end',class:'strong'},'8,807'));
+svg.append(el('text',{x:x(LAST.d)-8,y:y(LAST.v)-12,'text-anchor':'end',class:'strong'},nf(LAST.v)));
+svg.setAttribute('aria-label','Cumulative verified killings rising from zero in February 2021 to '+nf(LAST.v)+' on '+LAST.n);
 svg.append(el('text',{x:x('2024-12')-8,y:y(6087)-12,'text-anchor':'end',class:'lbl'},'6,087'));
 })();
 
@@ -1154,7 +1179,7 @@ SIGNS.forEach((s,i)=>$('#sg-'+i).addEventListener('change',e=>{sState[i]=e.targe
 
 /* ---------- calibration game ---------- */
 const CQ=[
-{id:'idp',q:'How many people are displaced inside Myanmar?',min:0,max:8,step:.1,unit:'M',ans:4.06,src:'UN in Myanmar via UNHCR, 16 Nov 2026',f:v=>v.toFixed(1)+'M'},
+{id:'idp',q:'How many people are displaced inside Myanmar?',min:0,max:8,step:.1,unit:'M',ans:+(FIG.idp/1e6).toFixed(2),src:'UN in Myanmar via UNHCR, '+fdate(FIG.idp_date),f:v=>v.toFixed(1)+'M'},
 {id:'terr',q:'What share of national territory do EAOs and PDFs control?',min:0,max:100,step:1,unit:'%',ans:37.8,src:'ISP-Myanmar SoM 2026',f:v=>Math.round(v)+'%'},
 {id:'parl',q:'What share of the new parliament is military-aligned?',min:0,max:100,step:1,unit:'%',ans:86,src:'ICG, Jun 2026',f:v=>Math.round(v)+'%'},
 {id:'fund',q:'How much of the 2026 humanitarian plan is funded?',min:0,max:100,step:1,unit:'%',ans:43,src:'OCHA, Jul 2026',f:v=>Math.round(v)+'%'},
@@ -1231,6 +1256,7 @@ const SRC={
  asean2:{n:'ASEAN 49th',full:'Myanmar Now (11 Nov) and Streamline News (18 Nov) on the Manila ASEAN summit and its Myanmar statement',d:'Nov 2026',c:'r',gives:'Myanmar representation and the leaders’ statement.',url:'https://streamlinefeed.co.ke/news/asean-closes-manila-summit-with-myanmar-and-sea-code-unresolved'},
  wiki:{n:'Wikipedia',full:'Myanmar civil war (2021–present); Airstrikes in the Myanmar civil war (BMC and RFA tallies)',d:'2026',c:'r',gives:'Milestone dates; aerial-attack counts; ACLED total-deaths range.',url:'https://en.wikipedia.org/wiki/Myanmar_civil_war_(2021%E2%80%93present)'}
 };
+SRC.aapp.d=fdate(FIG.aapp_date);SRC.aapp.url=FIG.aapp_url;SRC.unhcr.d=fdate(FIG.refugees_date)+' / '+fdate(FIG.idp_date);
 const CONF={v:'Verified case data',r:'Reported / compiled',e:'Analytical estimate'};
 const drawer=$('#drawer'),scrim=$('#scrim');
 function openSrc(id){const s=SRC[id];const list=Object.entries(SRC).map(([k,v])=>`<div class="srow" data-src="${k}"><span class="k">${v.n}</span><span>${v.full.split(',')[0]} · ${v.d}</span></div>`).join('');
@@ -1307,7 +1333,7 @@ function tr(s){
  m=s.match(/^((?:\d{1,2}[–-]?\d{0,2} )?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)[a-z]* \d{4}): (.+)$/);if(m){const t=tr(m[2]);if(t)return tr(m[1])+': '+t}
  return null;
 }
-const SKIP='script,style,.src,.foot,.drawer .pub,.drawer .meta,.drawer .srow,.tip,#u-lang,.mmb';
+const SKIP='.fig,script,style,.src,.foot,.drawer .pub,.drawer .meta,.drawer .srow,.tip,#u-lang,.mmb';
 const store=new WeakMap();
 let LANG='en';try{LANG=localStorage.getItem('sr-lang')==='my'?'my':'en'}catch(e){}
 function doNode(n){
@@ -1329,7 +1355,7 @@ obs.observe(document.body,{subtree:true,childList:true,characterData:true});
 const btn=document.getElementById('u-lang');
 function apply(){
  document.documentElement.lang=LANG==='my'?'my':'en';
- walk(document.body);placeholders();
+ renderFigs();walk(document.body);placeholders();
  const t='Spring Revolution Dashboard — by Stan · v2';document.title=LANG==='my'?MMD[t]:t;
  btn.querySelector('span').textContent=LANG==='my'?'English':'မြန်မာ';
  btn.setAttribute('aria-label',LANG==='my'?'Switch to English':'မြန်မာဘာသာသို့ ပြောင်းရန်');

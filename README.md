@@ -39,3 +39,17 @@ All numbers, timeline events, actor notes and sources are defined in
 - On Streamlit 1.60+ the frame sizes itself to the page. On older releases the
   fixed `FRAME_HEIGHT` in `app.py` applies; raise it if the page clips.
 - Fonts load from Google Fonts; the page falls back to system fonts offline.
+
+## Automatic figure updates
+
+`.github/workflows/update-figures.yml` runs `scripts/update_figures.py` every
+day at 09:45 Myanmar time. It reads the latest AAPP daily briefing (killed,
+arrested, detained) and the UNHCR data portal (refugees, IDPs), writes them
+into the `live-figures` block in `assets/dashboard.html`, and commits. Vercel
+then redeploys. A figure that can't be read, or that fails a sanity check, is
+left unchanged. If AAPP data goes more than five days stale, the run fails and
+GitHub emails the repo owner. Run it by hand from the repo's Actions tab
+(Update figures → Run workflow).
+
+Timeline events, map moves, the legitimacy ledger and other narrative content
+are still updated by hand.
